@@ -45,6 +45,17 @@ pub(crate) enum Check {
         column: String,
         value: String,
     },
+    /// Every target code the ConceptMap documents of a directory give in
+    /// one system has at most `max_digits` characters and is none of the
+    /// listed codes; at least `at_least` targets are judged, so that an
+    /// empty export does not pass.
+    ConceptMapTargets {
+        dir: String,
+        system: String,
+        max_digits: u64,
+        none_of: Vec<String>,
+        at_least: u64,
+    },
 }
 
 /// One row-count comparison between two files.
@@ -99,6 +110,7 @@ const CHECK_KINDS: &[&str] = &[
     "row-counts",
     "manifest-rows",
     "column-uniform",
+    "concept-map-targets",
 ];
 
 /// Parse one entry of the `checks` array.
@@ -234,6 +246,35 @@ pub(crate) fn parse_check(index: usize, value: &Value) -> Result<Check, String> 
         let dir = required_string(obj, "dir", &format!("{what} manifest-rows"))?;
         contained(&dir, &format!("{what} manifest-rows dir"))?;
         return Ok(Check::ManifestRows { dir });
+    }
+    if let Some(v) = obj.get("concept-map-targets") {
+        let what = format!("{what} concept-map-targets");
+        let obj = v
+            .as_object()
+            .ok_or_else(|| format!("{MANIFEST}: {what} must be an object"))?;
+        check_keys(
+            obj,
+            &["dir", "system", "max-digits", "none-of", "at-least"],
+            &what,
+        )?;
+        let dir = required_string(obj, "dir", &what)?;
+        contained(&dir, &format!("{what} dir"))?;
+        let number = |key: &str| -> Result<u64, String> {
+            obj.get(key)
+                .and_then(Value::as_u64)
+                .filter(|n| *n > 0)
+                .ok_or_else(|| format!("{MANIFEST}: {what} {key} must be a positive integer"))
+        };
+        let none_of = obj
+            .get("none-of")
+            .ok_or_else(|| format!("{MANIFEST}: {what} needs \"none-of\""))?;
+        return Ok(Check::ConceptMapTargets {
+            dir,
+            system: required_string(obj, "system", &what)?,
+            max_digits: number("max-digits")?,
+            none_of: string_array(none_of, &format!("{what} none-of"))?,
+            at_least: number("at-least")?,
+        });
     }
     let v = obj
         .get("column-uniform")

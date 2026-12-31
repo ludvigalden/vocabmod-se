@@ -1,11 +1,13 @@
 //! The checks the harness itself performs over the scratch tree:
 //! determinism comparison, emitted file shape, the Athena-complementary
-//! OMOP invariants, manifest and row-count reconciliation, and
-//! column-uniformity. The tool under test never interprets an
-//! expectation.
+//! OMOP invariants, manifest and row-count reconciliation,
+//! column-uniformity, and ConceptMap target codes. The tool under
+//! test never interprets an expectation.
 
 use std::collections::BTreeSet;
 use std::path::{Path, PathBuf};
+
+use serde_json::Value;
 
 use crate::checkspec::{Check, CmpOp, RowCmp};
 use crate::csv::{read_csv, read_delimited};
@@ -37,6 +39,13 @@ pub(crate) fn judge(check: &Check, cwd: &Path, repo: &Path) -> Vec<String> {
             column,
             value,
         } => column_uniform(file, column, value, cwd),
+        Check::ConceptMapTargets {
+            dir,
+            system,
+            max_digits,
+            none_of,
+            at_least,
+        } => concept_map_targets(dir, system, *max_digits, none_of, *at_least, cwd),
     }
 }
 
@@ -481,4 +490,57 @@ fn column_uniform(file: &str, column: &str, value: &str, cwd: &Path) -> Vec<Stri
             })
         })
         .collect()
+}
+
+/// Judge every target code the ConceptMap documents of `dir` give in
+/// `system`: no longer than `max_digits`, and none of `none_of`.
+fn concept_map_targets(
+    dir: &str,
+    system: &str,
+    max_digits: u64,
+    none_of: &[String],
+    at_least: u64,
+    cwd: &Path,
+) -> Vec<String> {
+    let files = match tree_files(&cwd.join(dir)) {
+        Ok(files) => files,
+        Err(e) => return vec![format!("concept-map-targets: {e}")],
+    };
+    let list = |value: &Value, key: &str| -> Vec<Value> {
+        value[key].as_array().cloned().unwrap_or_default()
+    };
+    let mut judged = 0u64;
+    let mut failures = Vec::new();
+    for (name, bytes) in files.iter().filter(|(name, _)| name.ends_with(".json")) {
+        let map: Value = match serde_json::from_slice(bytes) {
+            Ok(map) => map,
+            Err(e) => {
+                failures.push(format!("concept-map-targets: {dir}/{name}: {e}"));
+                continue;
+            }
+        };
+        for group in list(&map, "group").iter().filter(|g| g["target"] == system) {
+            for element in list(group, "element") {
+                for target in list(&element, "target") {
+                    judged += 1;
+                    let code = target["code"].as_str().unwrap_or_default();
+                    if code.is_empty()
+                        || code.len() as u64 > max_digits
+                        || none_of.iter().any(|refused| refused == code)
+                    {
+                        failures.push(format!(
+                            "concept-map-targets: {dir}/{name} maps {} to {code:?}, which is no code of {system}",
+                            element["code"]
+                        ));
+                    }
+                }
+            }
+        }
+    }
+    if judged < at_least {
+        failures.push(format!(
+            "concept-map-targets: {dir} gives {judged} target(s) in {system}, expected at least {at_least}"
+        ));
+    }
+    failures
 }
