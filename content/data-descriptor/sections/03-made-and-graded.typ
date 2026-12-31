@@ -20,11 +20,11 @@ Every mapping carries a confidence tier, or one of five named reasons why it can
   rows: (
     ([High], [19,073], [17%], [90% (95% CI 78–96)]),
     ([Medium], [8,837], [8%], [71.1% (95% CI 55–83)]),
-    ([Low], [32,996], [30%], [5.6%]),
-    ([Unassessable], [49,195], [45%], [—]),
+    ([Low], [32,995], [30%], [5.6%]),
+    ([Unassessable], [49,160], [45%], [—]),
   ),
 )
 
 The high tier agreed with the blinded, rubric-based review in 90% of cases (95% CI 78–96) on a held-out sample, so its mappings are reasonable candidates for lower priority in expert review. A low tier means that nothing independent corroborates the target, not that the target is wrong. Most unassessable mappings have a target outside OMOP's vocabularies or a source that is not a Swedish code, as in the RxNorm-to-ATC crosswalks. Precision above the roughly 81% two-pass ceiling cannot be told apart from reviewer disagreement, and no domain expert has reviewed the released mappings.
 
-An older and narrower grade sits beside the tiers. A published rubric reads the comment that records each mapping's basis and derives a quality score, and an effect where the comment states that the mapping loses part of the source's meaning. Stated losses rank first, so a mapping that admits a loss never gets a full score. 3,311 mappings (3.0%) carry a score: 1,937 at 100 (a verified or exact basis), 679 at 60 (a step up the hierarchy), and 695 at 40 (a stated approximation or lost detail). A mapping without a score has not been assessed by this rubric, which says nothing about whether it is wrong.
+An older and narrower grade sits beside the tiers. A published rubric reads the comment that records each mapping's basis and derives a quality score, and an effect where the comment states that the mapping loses part of the source's meaning. Stated losses rank first, so a mapping that admits a loss never gets a full score. 3,305 mappings (3.0%) carry a score: 1,931 at 100 (a verified or exact basis), 679 at 60 (a step up the hierarchy), and 695 at 40 (a stated approximation or lost detail). A mapping without a score has not been assessed by this rubric, which says nothing about whether it is wrong.

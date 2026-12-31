@@ -6,7 +6,7 @@ använder, som SNOMED CT, LOINC, ATC, RxNorm och standardbegreppen i
 datamodellen OMOP. Samlingen omfattar 23 svenska kodverk med 89 499
 begrepp, bland dem ICD-10-SE, KVÅ (KKÅ och KMÅ), svenska ICF, KSI,
 Socialstyrelsens specialitetskoder, NPU, TLV:s varunummer och lokala laboratoriekataloger från sex
-sjukhus, och 110 101 mappningar från dem. Allt ligger som vanlig text
+sjukhus, och 110 065 mappningar från dem. Allt ligger som vanlig text
 som kontrolleras mot ett gemensamt schema, och ett kommandoradsverktyg
 exporterar mappningarna som OMOP-vokabulärtabeller och FHIR
 ConceptMaps.
@@ -27,7 +27,7 @@ för kliniska beslut.
 Jämfört med de kodverk som eHealth Networks riktlinjer och HL7 Europes
 implementeringsguider anger per dataelement (de är inte bindande) når
 samlingen diagnoser (31 420 mappningar), sällsynta sjukdomar (230),
-åtgärder (8 051), laboratorieresultat (6 371), enheter (14),
+åtgärder (8 051), laboratorieresultat (6 335), enheter (14),
 läkemedelsklass enligt ATC (37 945), beredningsform (514) och
 funktionstillstånd via ICF (3 086). Den saknar substansidentiteter
 (EMA SMS), administreringsväg, allergier, graviditetshistorik och

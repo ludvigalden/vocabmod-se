@@ -4,7 +4,7 @@ vocabmod-se links the codes used in Swedish health data, from diagnoses
 and procedures to medicines, laboratory tests, and social services, to
 the international terminologies that research and cross-border exchange
 use: SNOMED CT, LOINC, ATC, RxNorm, and the standard concepts of the
-OMOP common data model. It holds 23 Swedish code systems and 110,101
+OMOP common data model. It holds 23 Swedish code systems and 110,065
 mappings as plain text, with a command-line tool that exports them as
 OMOP vocabulary tables and FHIR ConceptMaps. It is meant for data
 engineers loading Swedish data into OMOP, for researchers and agencies
@@ -428,6 +428,8 @@ committed tree). The tool under test never interprets an expectation.
 One scenario, `links/whole-tree`, runs no tool: the harness links the
 whole tree as `kdlith vet data` does, with the pinned kdlith, and fails
 for a reference that names nothing and is not listed there.
+Another, `index/loinc-targets`, fails for a LOINC target without the form
+of a LOINC code: digits, a hyphen and the right check digit.
 
 ```text
 vocabmod-se-fixture --fx-suite tests/fixtures --fx-tool <tool binary>

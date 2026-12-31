@@ -46,6 +46,7 @@ pub(crate) fn judge(check: &Check, cwd: &Path, repo: &Path) -> Vec<String> {
             none_of,
             at_least,
         } => concept_map_targets(dir, system, *max_digits, none_of, *at_least, cwd),
+        Check::LoincTargets { file, at_least } => loinc_targets(file, *at_least, cwd),
     }
 }
 
@@ -543,4 +544,81 @@ fn concept_map_targets(
         ));
     }
     failures
+}
+
+/// Judge every row of `file`, the index's table of mappings, whose target
+/// system is LOINC. The index lists each mapping as the tree declares it; an
+/// exported ConceptMap leaves some out.
+fn loinc_targets(file: &str, at_least: u64, cwd: &Path) -> Vec<String> {
+    let table = match read_delimited(&cwd.join(file)) {
+        Ok(table) => table,
+        Err(e) => return vec![format!("loinc-targets: {e}")],
+    };
+    let columns = ["collection", "source_code", "target_system", "target_code"];
+    let Some(at) = columns
+        .iter()
+        .map(|name| table.column(name))
+        .collect::<Option<Vec<_>>>()
+    else {
+        return vec![format!(
+            "loinc-targets: {file} lacks one of {} (header {:?})",
+            columns.join(", "),
+            table.header
+        )];
+    };
+    let mut judged = 0u64;
+    let mut failures = Vec::new();
+    for row in &table.rows {
+        let cell = |column: usize| row.get(at[column]).map(String::as_str).unwrap_or_default();
+        if cell(2) != "LOINC" {
+            continue;
+        }
+        judged += 1;
+        if !has_loinc_form(cell(3)) {
+            failures.push(format!(
+                "loinc-targets: {} maps {:?} to {:?}, which has not the form of a LOINC code",
+                cell(0),
+                cell(1),
+                cell(3)
+            ));
+        }
+    }
+    if judged < at_least {
+        failures.push(format!(
+            "loinc-targets: {file} holds {judged} LOINC target(s), expected at least {at_least}"
+        ));
+    }
+    failures
+}
+
+/// Whether `code` is digits, a hyphen and the right check digit, or an
+/// answer code, which has `LA` before the digits.
+fn has_loinc_form(code: &str) -> bool {
+    let Some((body, check)) = code.rsplit_once('-') else {
+        return false;
+    };
+    let digits = body.strip_prefix("LA").unwrap_or(body);
+    !digits.is_empty()
+        && !digits.starts_with('0')
+        && digits.bytes().all(|b| b.is_ascii_digit())
+        && matches!(check.as_bytes(), [digit] if *digit == check_digit(body))
+}
+
+/// The Mod 10 check digit of `body`. A letter counts as its distance from
+/// `0` in ASCII, which leaves plain numbers with the usual Luhn digit.
+fn check_digit(body: &str) -> u8 {
+    let sum: u32 = body
+        .bytes()
+        .rev()
+        .enumerate()
+        .map(|(place, byte)| {
+            let value = u32::from(byte - b'0');
+            if place % 2 == 0 {
+                2 * value - value / 5 * 9
+            } else {
+                value
+            }
+        })
+        .sum();
+    b'0' + ((10 - sum % 10) % 10) as u8
 }

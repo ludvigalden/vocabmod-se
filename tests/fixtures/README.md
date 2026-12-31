@@ -21,6 +21,10 @@ other OMOP scenario scopes with `--tables`/`--system` to bound runtime.
 nothing, each by its file, its mapping and the reference. A new one
 fails, and so does a listed one that has been mended: take its line out.
 
+`index/loinc-targets` holds every LOINC target of the committed tree
+against the form of a LOINC code, check digit included. An answer code has
+`LA` first. It looks no code up.
+
 Some expectations pin exact row counts (the assessed-gate tables, the
 `TRIAGE_SE` concept count). These are census pins: their expected values
 come from independently verified counts over the committed tree, and a

@@ -56,6 +56,9 @@ pub(crate) enum Check {
         none_of: Vec<String>,
         at_least: u64,
     },
+    /// Every LOINC target in the statistical index's table of mappings has
+    /// the form of a LOINC code; at least `at_least` targets are judged.
+    LoincTargets { file: String, at_least: u64 },
 }
 
 /// One row-count comparison between two files.
@@ -111,6 +114,7 @@ const CHECK_KINDS: &[&str] = &[
     "manifest-rows",
     "column-uniform",
     "concept-map-targets",
+    "loinc-targets",
 ];
 
 /// Parse one entry of the `checks` array.
@@ -275,6 +279,21 @@ pub(crate) fn parse_check(index: usize, value: &Value) -> Result<Check, String> 
             none_of: string_array(none_of, &format!("{what} none-of"))?,
             at_least: number("at-least")?,
         });
+    }
+    if let Some(v) = obj.get("loinc-targets") {
+        let what = format!("{what} loinc-targets");
+        let obj = v
+            .as_object()
+            .ok_or_else(|| format!("{MANIFEST}: {what} must be an object"))?;
+        check_keys(obj, &["file", "at-least"], &what)?;
+        let file = required_string(obj, "file", &what)?;
+        contained(&file, &format!("{what} file"))?;
+        let at_least = obj
+            .get("at-least")
+            .and_then(Value::as_u64)
+            .filter(|n| *n > 0)
+            .ok_or_else(|| format!("{MANIFEST}: {what} at-least must be a positive integer"))?;
+        return Ok(Check::LoincTargets { file, at_least });
     }
     let v = obj
         .get("column-uniform")

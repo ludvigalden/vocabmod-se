@@ -3,7 +3,7 @@
 
 = 6. Limitations
 
-The largest limitation is that no domain expert has reviewed the mappings. The confidence tiers of chapter 3 grade the evidence behind each mapping, 45% of the mappings could not be graded at all, and only 3,311 (3.0%) carry the rubric's quality score. Before a mapping is relied on, it should be checked against its comment and, for any consequential use, by someone qualified to judge it.
+The largest limitation is that no domain expert has reviewed the mappings. The confidence tiers of chapter 3 grade the evidence behind each mapping, 45% of the mappings could not be graded at all, and only 3,305 (3.0%) carry the rubric's quality score. Before a mapping is relied on, it should be checked against its comment and, for any consequential use, by someone qualified to judge it.
 
 The corpus reflects the releases it imported. KVÅ, ICD-10-SE, and the TLV registers are snapshots, so a code added after its snapshot is missing. Designations limit retrieval too: the candidate search works from a code's name, so a code without one has nothing to search with, and 2,147 mappings are unassessable for that reason.
 

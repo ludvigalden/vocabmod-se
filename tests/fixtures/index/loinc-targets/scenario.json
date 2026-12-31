@@ -1,0 +1,16 @@
+{
+  "binary": "vocabmod-se",
+  "description": "every LOINC target of the committed tree has the form of a LOINC code: digits, a hyphen and the right check digit, with LA first for an answer code. OMOP concept ids, a site's own ids and mistyped numbers were once written here. The check does not look a code up, so a well-formed code of something else would pass",
+  "heavy": true,
+  "steps": [
+    {
+      "run": {
+        "id": "index",
+        "args": ["--root", "{fx-repo}", "index", "--out", "out"]
+      }
+    }
+  ],
+  "checks": [
+    {"loinc-targets": {"file": "out/mappings.tsv", "at-least": 4000}}
+  ]
+}
