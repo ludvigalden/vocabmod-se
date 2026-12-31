@@ -1,0 +1,33 @@
+// Evidence named by a relationship and by an amendment. Evidence is an
+// assertion, so its name is COLLECTION@VERSION/ID, as for a mapping.
+system "X" kind=classification distribution=published {
+    name "en" "X"
+}
+release "1" system="X"
+agent "a" kind=person {
+    name "en" "A"
+}
+context {
+    system "X" release="1"
+    collection "x-links" version="1"
+}
+concept "A"
+concept "B"
+predicate "x:is-a" direction=forward hierarchical=#true defines-ancestry=#true \
+        require-acyclic=#true {
+    name "en" "is a"
+}
+evidence "e1" {
+    rationale "en" "Read in the source."
+}
+relationship "r1" source="A" target="B" predicate="x:is-a" form=direct {
+    evidence "x-links@1/e1"
+}
+amend "m1" author="a" {
+    subject kind=concept system="X" release="1" code="A"
+    changes {
+        set-designation name "sv" "Aa" context="c"
+    }
+    rationale "en" "Shorter."
+    evidence "x-links@1/e1"
+}

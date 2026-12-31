@@ -430,12 +430,12 @@ vocabmod-se-fixture --fx-suite tests/fixtures --fx-tool <tool binary>
 ```
 
 Scenarios that read the whole corpus declare `heavy: true`; a default
-run executes only the fast negative controls (well under a second),
+run executes only the fast ones (well under a second),
 and the full suite runs under `--fx-heavy` — a few minutes on an
 8-core machine and roughly 1 GB of memory at this corpus size. Scenario
 scratch lands under the system temporary directory (`vocabmod-se-fixture/`) unless
 `--fx-scratch-root` names another location. `--fx-list` lists the
-scenarios (22: 15 heavy, 7 negative controls). Exact row-count
+scenarios, heavy ones and fast ones alike. Exact row-count
 expectations are census pins: their values come from independently
 verified counts over the committed tree and are updated the way a
 census is. The suite's conventions are stated in

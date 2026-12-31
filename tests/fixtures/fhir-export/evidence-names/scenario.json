@@ -1,0 +1,15 @@
+{
+  "binary": "vocabmod-se",
+  "description": "a small tree in which a relationship and an amendment name their evidence as COLLECTION@VERSION/ID reads without a diagnostic under the committed schema: EvidenceRef reads a name of the form evidence registers under (that the name resolves is for kdlith vet data, which links; the tool does not)",
+  "steps": [
+    {
+      "run": {
+        "id": "evidence-names",
+        "args": ["--root", "{fx-repo}/tests/fixtures/fhir-export/evidence-names/tree", "fhir-export", "--schema", "{fx-repo}/schema/vocab.kdl", "--out", "out"],
+        "exit": 0,
+        "stderr-contains": ["2 concepts, 0 bindings, 0 mappings"],
+        "stderr-not-contains": ["KDLITH-"]
+      }
+    }
+  ]
+}
