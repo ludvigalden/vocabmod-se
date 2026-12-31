@@ -508,7 +508,7 @@ reference_type! {
 
 reference_type! {
     pub struct EvidenceRef => Evidence {
-        lookup: "evidence",
+        lookup: "assertions",
         qualifiers: [],
     }
 }

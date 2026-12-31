@@ -11,8 +11,8 @@ line-scan census of the committed tree, manifest and row-count
 reconciliation). The tool under test never interprets an expectation.
 
 Scenarios that read the whole corpus (a ~40 s reading per invocation)
-declare `heavy: true`: a default run executes only the fast negative
-controls, and the full suite runs under `--fx-heavy`. The suite keeps
+declare `heavy: true`: a default run executes only the fast
+scenarios, and the full suite runs under `--fx-heavy`. The suite keeps
 exactly one full-table OMOP scenario (`omop/determinism-full`); every
 other OMOP scenario scopes with `--tables`/`--system` to bound runtime.
 
