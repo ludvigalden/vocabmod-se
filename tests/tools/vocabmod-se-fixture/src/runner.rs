@@ -249,6 +249,7 @@ fn check_name(check: &crate::checkspec::Check) -> &'static str {
         crate::checkspec::Check::RowCounts { .. } => "row-counts",
         crate::checkspec::Check::ManifestRows { .. } => "manifest-rows",
         crate::checkspec::Check::ColumnUniform { .. } => "column-uniform",
+        crate::checkspec::Check::ConceptMapTargets { .. } => "concept-map-targets",
     }
 }
 

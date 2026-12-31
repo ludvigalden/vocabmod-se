@@ -1,0 +1,24 @@
+{
+  "binary": "vocabmod-se",
+  "description": "no RxNorm target of the committed tree is one of the OMOP concept ids once written here: none has more than seven digits, as most of them had, and none is one of the ten shorter ones (1356078 is also an RxNorm number, of a product, where the mapping meant a dose form). The check does not look a number up, so another short OMOP id would pass",
+  "heavy": true,
+  "steps": [
+    {
+      "run": {
+        "id": "rxnorm-targets",
+        "args": ["--root", "{fx-repo}", "fhir-export", "--include-unassessed", "--system", "RXNORM", "--out", "out"]
+      }
+    }
+  ],
+  "checks": [
+    {
+      "concept-map-targets": {
+        "dir": "out",
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "max-digits": 7,
+        "none-of": ["730729", "914335", "964407", "1328165", "1352890", "1356078", "1379525", "1548195", "1557272", "1718367"],
+        "at-least": 390
+      }
+    }
+  ]
+}
