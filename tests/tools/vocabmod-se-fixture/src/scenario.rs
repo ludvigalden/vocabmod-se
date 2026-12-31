@@ -41,6 +41,13 @@ pub(crate) enum Step {
     /// Append one marker line to a produced file, so a later run can be
     /// proven to detect the drift.
     Corrupt { path: String },
+    /// Link the committed tree and require exactly the listed references
+    /// to name nothing.
+    Link {
+        schema: String,
+        entry: String,
+        open: Vec<String>,
+    },
 }
 
 /// A tool invocation and its expectation.
@@ -125,7 +132,7 @@ pub(crate) fn load(dir: &Path) -> Result<Scenario, String> {
     })
 }
 
-const STEP_KINDS: &[&str] = &["run", "corrupt"];
+const STEP_KINDS: &[&str] = &["run", "corrupt", "link"];
 
 /// Parse one entry of the `steps` array.
 fn step(index: usize, value: &Value, dir: &Path) -> Result<Step, String> {
@@ -147,6 +154,9 @@ fn step(index: usize, value: &Value, dir: &Path) -> Result<Step, String> {
     if let Some(v) = obj.get("run") {
         return Ok(Step::Run(run_step(&what, v, dir)?));
     }
+    if let Some(v) = obj.get("link") {
+        return link_step(&format!("{what} link"), v);
+    }
     let v = obj.get("corrupt").ok_or_else(|| {
         format!("{MANIFEST}: {what} carries no step kind (internal parse error)")
     })?;
@@ -157,6 +167,26 @@ fn step(index: usize, value: &Value, dir: &Path) -> Result<Step, String> {
     let path = required_string(obj, "path", &format!("{what} corrupt"))?;
     contained(&path, &format!("{what} corrupt path"))?;
     Ok(Step::Corrupt { path })
+}
+
+/// Parse a `link` step body.
+fn link_step(what: &str, value: &Value) -> Result<Step, String> {
+    let obj = value
+        .as_object()
+        .ok_or_else(|| format!("{MANIFEST}: {what} must be an object"))?;
+    check_keys(obj, &["schema", "entry", "open"], what)?;
+    let schema = required_string(obj, "schema", what)?;
+    contained(&schema, &format!("{what} schema"))?;
+    let entry = required_string(obj, "entry", what)?;
+    contained(&entry, &format!("{what} entry"))?;
+    let open = obj
+        .get("open")
+        .ok_or_else(|| format!("{MANIFEST}: {what} needs \"open\", empty where nothing is"))?;
+    Ok(Step::Link {
+        schema,
+        entry,
+        open: string_array(open, &format!("{what} open"))?,
+    })
 }
 
 /// Parse a `run` step body.

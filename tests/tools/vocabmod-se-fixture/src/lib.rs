@@ -8,6 +8,7 @@ mod checks;
 mod checkspec;
 mod csv;
 mod fxcfg;
+mod link;
 mod runner;
 mod scenario;
 mod suite;
