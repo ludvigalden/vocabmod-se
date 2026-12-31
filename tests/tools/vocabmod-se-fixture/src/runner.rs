@@ -209,6 +209,14 @@ fn run_scenario(entry: &Entry, cwd: &Path, tool: &Path, repo: &Path) -> Result<(
                 );
                 failures.extend(judge_run(run, &output, index));
             }
+            Step::Link {
+                schema,
+                entry,
+                open,
+            } => {
+                let found = crate::link::judge(repo, schema, entry, open);
+                failures.extend(found.into_iter().map(|f| format!("step {}: {f}", index + 1)));
+            }
             Step::Corrupt { path } => {
                 let target = cwd.join(path);
                 let failure = std::fs::OpenOptions::new()

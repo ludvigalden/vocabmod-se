@@ -3,7 +3,7 @@
 vocabmod-se kopplar koderna i svenska hälsodata till de internationella
 terminologier som forskning och informationsutbyte över gränser
 använder, som SNOMED CT, LOINC, ATC, RxNorm och standardbegreppen i
-datamodellen OMOP. Samlingen omfattar 23 svenska kodverk med 89 497
+datamodellen OMOP. Samlingen omfattar 23 svenska kodverk med 89 499
 begrepp, bland dem ICD-10-SE, KVÅ (KKÅ och KMÅ), svenska ICF, KSI,
 Socialstyrelsens specialitetskoder, NPU, TLV:s varunummer och lokala laboratoriekataloger från sex
 sjukhus, och 110 101 mappningar från dem. Allt ligger som vanlig text

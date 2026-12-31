@@ -105,7 +105,8 @@ Every document in the corpus has one of three roles:
 - **entry** — one per system: `definitions.kdl`, which declares the
   system, its releases, categories, and mapping collections and imports
   the system's own subtrees. Reading a system's entry resolves that
-  system; reading the module resolves everything.
+  system; reading the module resolves every reference but the 166 listed
+  in `tests/fixtures/links/whole-tree/scenario.json`.
 - **data** — everything else: concepts, hierarchy, designations,
   variants, and mappings, each file opening with its own `context`
   block that binds it to one system release, so every data file reads
@@ -424,6 +425,9 @@ code and stream substrings, plus checks the harness itself judges over
 the scratch tree (byte determinism, emitted file shape, OMOP
 invariants reconciled against an independent line-scan census of the
 committed tree). The tool under test never interprets an expectation.
+One scenario, `links/whole-tree`, runs no tool: the harness links the
+whole tree as `kdlith vet data` does, with the pinned kdlith, and fails
+for a reference that names nothing and is not listed there.
 
 ```text
 vocabmod-se-fixture --fx-suite tests/fixtures --fx-tool <tool binary>
@@ -461,7 +465,7 @@ typst compile --root . --font-path pkg/typ/assets/fonts \
 No domain expert has reviewed the mappings, 45% of them could not be
 given a confidence tier, and six of the data elements that European
 exchange guidance names have no mappings, or almost none; the
-descriptor's limitations chapter sets these out. Three smaller points
+descriptor's limitations chapter sets these out. Four smaller points
 concern particular systems:
 
 - KVÅ codes carry this project's own English renderings and no Swedish
@@ -470,6 +474,9 @@ concern particular systems:
 - The targets of the `lab-se-npu` collection keep their legacy 10-digit
   NPU ids; no reliable derivation from a legacy id to its current code
   is available.
+- 63 mappings of the `ksi-icf` collection keep an ICF code as KSI 2026
+  publishes it that is no ICF code: a range that is no chapter, or an
+  unfinished code such as `d898xx`.
 - The official EDQM–SNOMED CT dose-form map is distributed under
   SNOMED CT license terms and is therefore not merged; the tree's
   `snomed-ct-edqm` collection remains hand-curated.
