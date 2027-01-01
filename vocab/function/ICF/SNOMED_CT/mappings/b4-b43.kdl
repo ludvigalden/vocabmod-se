@@ -17,31 +17,33 @@ mapping "b410.1" source="b410" target="SNOMED_CT:86185002" \
     confidence 0.87 scheme="vocabmod-se-confidence@1"
     comment "en" """
         Source b410 SNOMED CT 86185002 = ICF b410 Heart functions: the body functions of the heart,
-        including b4100 heart rate, b4101 heart rhythm, b4102 contraction of ventricles, b4103 pumping
-        of ventricles, b4104 cardiac output, b4105 blood pressure. Target =, active RF2 production. This
-        is the direct SNOMED CT observable that captures heart-as-a-function and is the closest standard
-        equivalent of ICF b410; it is the functional observable where 25848009 Increased/43650005
-        Decreased/1148838007 105981003 are its valued/pathological correlates. Broader rather than exact
-        only because ICF b410 is a multi-child function block (b4100-b4105) where the SNOMED CT concept is
-        a single flat observable, and ICF uses (Hjärtfunktioner) vs SNOMED CT. High tier : direct
-        term-and-scope match (cardiac function = heart functions) verified active in the mirror, but
-        one-level-broader in model granularity with no independent Athena crosswalk re-verified.
+        including b4100 heart rate, b4101 heart rhythm, b4102 contraction of ventricles, b4103
+        pumping of ventricles, b4104 cardiac output, b4105 blood pressure. Target =, active RF2
+        production. This is the direct SNOMED CT observable that captures heart-as-a-function and is
+        the closest standard equivalent of ICF b410; it is the functional observable where 25848009
+        Increased/43650005 Decreased/1148838007 105981003 are its valued/pathological correlates.
+        Broader rather than exact only because ICF b410 is a multi-child function block
+        (b4100-b4105) where the SNOMED CT concept is a single flat observable, and ICF uses
+        (Hjärtfunktioner) vs SNOMED CT. High tier : direct term-and-scope match ([SCT 86185002] =
+        heart functions) verified active in the mirror, but one-level-broader in model granularity
+        with no independent Athena crosswalk re-verified.
         """
 }
 mapping "b410-b429.1" source="b410-b429" target="SNOMED_CT:86185002" \
         relationship=source_is_narrower_than_target {
     confidence 0.71 scheme="vocabmod-se-confidence@1"
     comment "en" """
-        Source b410-b429 SNOMED CT 86185002 = ICF block b410-b429 Functions of the cardiovascular system:
-        the block-level grouping of heart functions (b410) AND blood vessel functions (b415) AND
-        heart/blood-vessel functions (b420-b429). Target =, active. No single SNOMED CT observable exists
-        (733741005 is an *finding*, not the function observable; 268902002 is inactive/D); the nearest
-        standard ancestor that contains the heart-function core of this block is cardiac function.
-        Broader (moderate): a block-level cardiovascular-system grouping mapped up to the heart-function
-        observable is a deeper climb than the b410 chapter map, and the target covers only the heart
-        (b410) axis fully — the blood-vessel axes (b415/b420) are only partially contained — but cardiac
-        function is the nearest defensible ancestor and the dominant axis. Per the rubric, the moderate
-        tier applies for this best-available but looser block-level map.
+        Source b410-b429 SNOMED CT 86185002 = ICF block b410-b429 Functions of the cardiovascular
+        system: the block-level grouping of heart functions (b410) AND blood vessel functions (b415)
+        AND heart/blood-vessel functions (b420-b429). Target =, active. No single SNOMED CT
+        observable exists (733741005 is an *finding*, not the function observable; 268902002 is
+        inactive/D); the nearest standard ancestor that contains the heart-function core of this
+        block is cardiac function. Broader (moderate): a block-level cardiovascular-system grouping
+        mapped up to the heart-function observable is a deeper climb than the b410 chapter map, and
+        the target covers only the heart (b410) axis fully — the blood-vessel axes (b415/b420) are
+        only partially contained — but [SCT 86185002] is the nearest defensible ancestor and the
+        dominant axis. Per the rubric, the moderate tier applies for this best-available but looser
+        block-level map.
         """
 }
 mapping "b4100.1" source="b4100" target="SNOMED_CT:364075005" \
@@ -98,16 +100,16 @@ mapping "b4103.1" source="b4103" target="SNOMED_CT:251053005" \
         relationship=source_is_narrower_than_target {
     confidence 0.03 scheme="vocabmod-se-confidence@1"
     comment "en" """
-        Source b4103 SNOMED CT 251053005 = ICF b4103: the heart sub-function of the BLOOD SUPPLY to the
-        heart (the coronary/perfusion supply that nourishes the myocardium). Target =, active RF2
-        production. This is the direct SNOMED CT functional observable for blood supply/perfusion to the
-        heart muscle and is the closest standard equivalent of ICF b4103; the adjacent 427751006 is a
-        defect-measurement concept, not the perfusion function. Broader rather than exact only because
-        ICF b4103 frames (the supply function) where SNOMED CT frames (the perfusion observable), and ICF
-        uses (heart's blood supply) vs SNOMED CT — same clinical domain, slightly different framing. High
-        tier : direct term-and-scope match (myocardial perfusion = heart blood supply), verified active
-        in both mirrors, but one-level model-granularity difference and no independent Athena crosswalk
-        re-verified.
+        Source b4103 SNOMED CT 251053005 = ICF b4103: the heart sub-function of the BLOOD SUPPLY to
+        the heart (the coronary/perfusion supply that nourishes the myocardium). Target =, active
+        RF2 production. This is the direct SNOMED CT functional observable for blood
+        supply/perfusion to the heart muscle and is the closest standard equivalent of ICF b4103;
+        the adjacent 427751006 is a defect-measurement concept, not the perfusion function. Broader
+        rather than exact only because ICF b4103 frames (the supply function) where SNOMED CT frames
+        (the perfusion observable), and ICF uses (heart's blood supply) vs SNOMED CT — same clinical
+        domain, slightly different framing. High tier : direct term-and-scope match ([SCT 251053005]
+        = heart blood supply), verified active in both mirrors, but one-level model-granularity
+        difference and no independent Athena crosswalk re-verified.
         """
 }
 assessment "b4108.omop" source="b4108" outcome=no_match target-system="OMOP_EXT"
@@ -244,34 +246,34 @@ mapping "b430.1" source="b430" target="SNOMED_CT:86084001" \
         relationship=source_is_narrower_than_target {
     confidence 0.87 scheme="vocabmod-se-confidence@1"
     comment "en" """
-        Source b430 SNOMED CT 86084001 = ICF b430 Haematological functions: the body functions of the
-        haematological system (blood), including b4300 blood formation, b4301 oxygen transport, b4302
-        metabolism transport, b4303 coagulation. Target =, active RF2 production. This is the direct
-        SNOMED CT functional observable that captures blood-as-a-function and is the closest standard
-        equivalent of ICF b430; it is the functional observable whose children are 178224005, 74848003,
-        417313007, 103228002. Broader rather than exact: ICF b430 is a multi-child function block
-        (b4300-b4303) where the SNOMED CT concept is a single observable, and ICF (blood-forming functions)
-        vs SNOMED CT differ slightly in framing — the ICF name leans on blood-formation while the block
-        also covers transport (b4301/b4302), which the SNOMED CT Hematologic-function hierarchy covers only
-        partially. High tier : direct term-and-scope match (hematologic function = blood functions)
-        verified active in both mirrors, but one-level-broader in model granularity with no independent
-        Athena crosswalk re-verified.
+        Source b430 SNOMED CT 86084001 = ICF b430 Haematological functions: the body functions of
+        the haematological system (blood), including b4300 blood formation, b4301 oxygen transport,
+        b4302 metabolism transport, b4303 coagulation. Target =, active RF2 production. This is the
+        direct SNOMED CT functional observable that captures blood-as-a-function and is the closest
+        standard equivalent of ICF b430; it is the functional observable whose children are
+        178224005, 74848003, 417313007, 103228002. Broader rather than exact: ICF b430 is a
+        multi-child function block (b4300-b4303) where the SNOMED CT concept is a single observable,
+        and ICF (blood-forming functions) vs SNOMED CT differ slightly in framing — the ICF name
+        leans on blood-formation while the block also covers transport (b4301/b4302), which the
+        SNOMED CT Hematologic-function hierarchy covers only partially. High tier : direct
+        term-and-scope match ([SCT 86084001] = blood functions) verified active in both mirrors, but
+        one-level-broader in model granularity with no independent Athena crosswalk re-verified.
         """
 }
 mapping "b430-b439.1" source="b430-b439" target="SNOMED_CT:86084001" \
         relationship=source_is_narrower_than_target {
     confidence 0.87 scheme="vocabmod-se-confidence@1"
     comment "en" """
-        Source b430-b439 SNOMED CT 86084001 = ICF block b430-b439 Functions of the haematological and
-        immunological systems: the block-level grouping of haematological functions (b430) AND
+        Source b430-b439 SNOMED CT 86084001 = ICF block b430-b439 Functions of the haematological
+        and immunological systems: the block-level grouping of haematological functions (b430) AND
         immunological-system functions (b435, handled). Target =, active. No single SNOMED CT
         observable spans haematological AND immunological functions together (the immunological
-        functions resolve to 52480002; SNOMED CT has no co-extensive grouping observable). Broader (low): a
-        block-level two-system grouping mapped up to the haematological-function observable is a deeper
-        climb — the target covers only the haematological (b430) axis and does not contain the
-        immunological (b435) axis — but Hematologic function is the nearest defensible ancestor for the
-        dominant (haematological) axis of this block. Per the rubric, the low tier applies for this
-        best-available but loose two-system block map.
+        functions resolve to 52480002; SNOMED CT has no co-extensive grouping observable). Broader
+        (low): a block-level two-system grouping mapped up to the haematological-function observable
+        is a deeper climb — the target covers only the haematological (b430) axis and does not
+        contain the immunological (b435) axis — but [SCT 86084001] is the nearest defensible
+        ancestor for the dominant (haematological) axis of this block. Per the rubric, the low tier
+        applies for this best-available but loose two-system block map.
         """
 }
 mapping "b4300.1" source="b4300" target="SNOMED_CT:178224005" \
@@ -329,17 +331,18 @@ mapping "b4303.1" source="b4303" target="SNOMED_CT:74848003" \
         relationship=source_is_narrower_than_target {
     confidence 0.71 scheme="vocabmod-se-confidence@1"
     comment "en" """
-        Source b4303 SNOMED CT 74848003 = ICF b4303 Coagulation functions: the haematological sub-function
-        of blood coagulation (the clotting/haemostasis function — the function whose impairment is a
-        bleeding/clotting disorder). Target =, active RF2 production, a direct child of 86084001. This
-        is the direct SNOMED CT functional observable for the coagulation/haemostasis function and is the
-        closest standard equivalent of ICF b4303; sibling/adjacent concepts are 404995006 (a status
-        observable), 51308000, 385538006 417313007. Broader rather than exact: ICF b4303 frames (the
-        clotting function specifically) where frames (the broader haemostatic function that encompasses
-        coagulation PLUS platelet plug formation PLUS vasoconstriction), so the target is one level
-        broader than the coagulation-specific source. High tier : direct term-and-scope match in the
-        same functional hierarchy (hemostatic function subsumes coagulation), verified active in both
-        mirrors, but one-level-broader with no independent Athena crosswalk re-verified.
+        Source b4303 SNOMED CT 74848003 = ICF b4303 Coagulation functions: the haematological
+        sub-function of blood coagulation (the clotting/haemostasis function — the function whose
+        impairment is a bleeding/clotting disorder). Target =, active RF2 production, a direct child
+        of 86084001. This is the direct SNOMED CT functional observable for the
+        coagulation/haemostasis function and is the closest standard equivalent of ICF b4303;
+        sibling/adjacent concepts are 404995006 (a status observable), 51308000, 385538006
+        417313007. Broader rather than exact: ICF b4303 frames (the clotting function specifically)
+        where frames (the broader haemostatic function that encompasses coagulation PLUS platelet
+        plug formation PLUS vasoconstriction), so the target is one level broader than the
+        coagulation-specific source. High tier : direct term-and-scope match in the same functional
+        hierarchy ([SCT 74848003] subsumes coagulation), verified active in both mirrors, but
+        one-level-broader with no independent Athena crosswalk re-verified.
         """
 }
 assessment "b4308.omop" source="b4308" outcome=no_match target-system="OMOP_EXT"
@@ -348,35 +351,35 @@ mapping "b435.1" source="b435" target="SNOMED_CT:56393004" \
         relationship=source_is_narrower_than_target {
     confidence 0.03 scheme="vocabmod-se-confidence@1"
     comment "en" """
-        Source b435 SNOMED CT 56393004 = ICF b435 Immunological functions: the body functions of the immune
-        system, including b4350 immune reaction (b43500 specific, b43501 non-specific), b4351
-        hypersensitivity reactions, b4352 lymphatic vessel functions, b4353 lymph node functions. Target
-        =, active RF2 production. This is the direct SNOMED CT observable that captures the
-        immune-system-as-a-function grouping and is the closest standard equivalent of ICF b435; it is
-        the parent observable of 35024006 (b4350) and the active-immunity observables, and its
-        valued/pathological correlates are 414029004, 1148806002 Normal/399371000112100. Broader rather
-        than exact only because ICF b435 is a multi-child function block (b4350-b4353) that also
-        includes lymphatic-vessel/node functions (b4352/b4353) which have NO SNOMED CT function observable
-        (SNOMED CT's lymphatic concepts are structural/observable groupings 364107004/364108009, not
-        function observables), so 56393004 covers the immune-reaction axis but not the
-        lymphatic-structure axis. High tier : direct term-and-scope match (immunologic reaction function
-        = immunological functions) verified active in the mirror, but one-level-broader in model
-        granularity with no independent Athena crosswalk re-verified.
+        Source b435 SNOMED CT 56393004 = ICF b435 Immunological functions: the body functions of the
+        immune system, including b4350 immune reaction (b43500 specific, b43501 non-specific), b4351
+        hypersensitivity reactions, b4352 lymphatic vessel functions, b4353 lymph node functions.
+        Target =, active RF2 production. This is the direct SNOMED CT observable that captures the
+        immune-system-as-a-function grouping and is the closest standard equivalent of ICF b435; it
+        is the parent observable of 35024006 (b4350) and the active-immunity observables, and its
+        valued/pathological correlates are 414029004, 1148806002 Normal/399371000112100. Broader
+        rather than exact only because ICF b435 is a multi-child function block (b4350-b4353) that
+        also includes lymphatic-vessel/node functions (b4352/b4353) which have NO SNOMED CT function
+        observable (SNOMED CT's lymphatic concepts are structural/observable groupings
+        364107004/364108009, not function observables), so 56393004 covers the immune-reaction axis
+        but not the lymphatic-structure axis. High tier : direct term-and-scope match ([SCT
+        56393004] function = immunological functions) verified active in the mirror, but
+        one-level-broader in model granularity with no independent Athena crosswalk re-verified.
         """
 }
 mapping "b4350.1" source="b4350" target="SNOMED_CT:35024006" \
         relationship=equivalent {
     confidence 0.71 scheme="vocabmod-se-confidence@1"
     comment "en" """
-        Source b4350 SNOMED CT 35024006 = ICF b4350 Immune reaction: the immune sub-function of the body's
-        reaction to foreign/antigenic substances, encompassing specific (b43500) and non-specific
-        (b43501) immune responses. Target =, active RF2 production. Exact 1:1 equivalence: ICF (the WHO
-        ICF English term) is denotationally the same clinical concept as SNOMED CT — both denote the
-        physiological function of the immune system responding to antigen. The SNOMED CT concept is the
-        direct functional observable where 940000, 62299004, 3359009, 54512006 are its valued/sub-type
-        correlates, and its parent is 56393004 (the b435 grouping). exact_match: same concept (immune
-        reaction = immune response, function), literal term-and-scope match verified active in the
-        mirror.
+        Source b4350 SNOMED CT 35024006 = ICF b4350 Immune reaction: the immune sub-function of the
+        body's reaction to foreign/antigenic substances, encompassing specific (b43500) and
+        non-specific (b43501) immune responses. Target =, active RF2 production. Exact 1:1
+        equivalence: ICF (the WHO ICF English term) is denotationally the same clinical concept as
+        SNOMED CT — both denote the physiological function of the immune system responding to
+        antigen. The SNOMED CT concept is the direct functional observable where 940000, 62299004,
+        3359009, 54512006 are its valued/sub-type correlates, and its parent is 56393004 (the b435
+        grouping). exact_match: same concept (immune reaction = [SCT 35024006]), literal
+        term-and-scope match verified active in the mirror.
         """
 }
 mapping "b43500.1" source="b43500" target="SNOMED_CT:35123003" \

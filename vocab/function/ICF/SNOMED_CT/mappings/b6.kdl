@@ -35,36 +35,37 @@ mapping "b610.1" source="b610" target="SNOMED_CT:63911002" \
         relationship=source_is_narrower_than_target {
     confidence 0.03 scheme="vocabmod-se-confidence@1"
     comment "en" """
-        Source b610 SNOMED CT 63911002 = ICF b610: the body functions of URINARY EXCRETION —, per WHO ICF
-        definition, with children b6100 filtration of urine, b6101 collection of urine, b6108/b6109
-        residuals. Target =, active RF2 production 20260701, the direct SNOMED CT function-observable that
-        names excretion AS A FUNCTION. This is the closest standard equivalent; no dedicated observable
-        exists in the mirror (the urinary-specific candidates are 130953005 which is the output-rate
-        sub-function, and 55200000 which is the concentration sub-function). Broader rather than exact:
-        63911002 is the general excretory function (covers renal AND other excretory pathways) where ICF
-        b610 is specifically urinary excretion (filtration + collection of urine); the target fully
-        contains the source but adds non-urinary excretory scope. High tier : direct term-and-scope
-        match (excretory function = urinary excretory functions), one-level-broader in system scope,
-        term-verified active, no independent Athena crosswalk re-verified.
+        Source b610 SNOMED CT 63911002 = ICF b610: the body functions of URINARY EXCRETION —, per
+        WHO ICF definition, with children b6100 filtration of urine, b6101 collection of urine,
+        b6108/b6109 residuals. Target =, active RF2 production 20260701, the direct SNOMED CT
+        function-observable that names excretion AS A FUNCTION. This is the closest standard
+        equivalent; no dedicated observable exists in the mirror (the urinary-specific candidates
+        are 130953005 which is the output-rate sub-function, and 55200000 which is the concentration
+        sub-function). Broader rather than exact: 63911002 is the general [SCT 63911002] (covers
+        renal AND other excretory pathways) where ICF b610 is specifically urinary excretion
+        (filtration + collection of urine); the target fully contains the source but adds
+        non-urinary excretory scope. High tier : direct term-and-scope match ([SCT 63911002] =
+        urinary excretory functions), one-level-broader in system scope, term-verified active, no
+        independent Athena crosswalk re-verified.
         """
 }
 mapping "b610-b639.1" source="b610-b639" target="SNOMED_CT:50741009" \
         relationship=source_is_narrower_than_target {
     confidence 0.87 scheme="vocabmod-se-confidence@1"
     comment "en" """
-        Source b610-b639 SNOMED CT 50741009 = ICF b610-b639: the URINARY FUNCTIONS sub-block range of
-        chapter 6 — the contiguous span b610 (urinary excretory functions) through b639 (other
+        Source b610-b639 SNOMED CT 50741009 = ICF b610-b639: the URINARY FUNCTIONS sub-block range
+        of chapter 6 — the contiguous span b610 (urinary excretory functions) through b639 (other
         specified/unspecified urinary functions), i.e. all urinary functions (excretion, urination,
-        urinary sensations), excluding the genital/reproductive functions b640+. Target =, active RF2
-        production 20260701, the direct SNOMED CT function-observable that names urinary-tract function AS
-        A FUNCTION. This is the closest standard equivalent; 302249008 is broader (adds genital axis the
-        range excludes), and 42111002 is narrower (bladder-only). Broader rather than exact: 50741009 is
-        a single flattened urinary-tract-function observable where the range b610-b639 bundles excretion
-        + urination + urinary sensation as distinct sub-functions; the target fully contains the urinary
-        domain but is one level coarser in granularity. Moderate tier : direct term-and-scope match
-        (urinary tract function = urinary functions range), one-level-broader in granularity,
-        term-verified active, but a range code is inherently coarse and no independent Athena crosswalk
-        re-verified.
+        urinary sensations), excluding the genital/reproductive functions b640+. Target =, active
+        RF2 production 20260701, the direct SNOMED CT function-observable that names urinary-tract
+        function AS A FUNCTION. This is the closest standard equivalent; 302249008 is broader (adds
+        genital axis the range excludes), and 42111002 is narrower (bladder-only). Broader rather
+        than exact: 50741009 is a single flattened urinary-tract-function observable where the range
+        b610-b639 bundles excretion + urination + urinary sensation as distinct sub-functions; the
+        target fully contains the urinary domain but is one level coarser in granularity. Moderate
+        tier : direct term-and-scope match ([SCT 50741009] = urinary functions range),
+        one-level-broader in granularity, term-verified active, but a range code is inherently
+        coarse and no independent Athena crosswalk re-verified.
         """
 }
 mapping "b6100.1" source="b6100" target="SNOMED_CT:88024006" \
@@ -105,51 +106,54 @@ mapping "b620.1" source="b620" target="SNOMED_CT:364196001" \
     confidence 0.03 scheme="vocabmod-se-confidence@1"
     comment "en" """
         Source b620 SNOMED CT 364196001 = ICF b620: the body functions of URINATION —, per WHO ICF
-        definition, with children b6200 urination/bladder emptying, b6201 frequency of urination, b6202
-        urinary continence, b6208/b6209 residuals. Target =, active RF2 production 20260701, the SNOMED CT
-        observable that names the general micturition/urination characteristic. This is the closest
-        standard equivalent: the direct SNOMED CT 364196001 28278009 is INACTIVE (retired 2017-01-31) and
-        was rejected; 364196001 is the active umbrella micturition-feature observable whose children
-        include 364197005, 364198000, 364199008. Broader rather than exact: ICF b620 is a multi-child
-        function block (b6200-b6209) bundling voiding, frequency AND continence where 364196001 is a
-        single micturition-feature observable; the target names the central act-family but does not
-        subsume the continence sub-function (which maps to its own target 405002008). High tier : direct
-        term-and-scope match (micturition feature = urination functions), one-level-broader in
-        granularity, term-verified active, no independent Athena crosswalk re-verified.
+        definition, with children b6200 urination/bladder emptying, b6201 frequency of urination,
+        b6202 urinary continence, b6208/b6209 residuals. Target =, active RF2 production 20260701,
+        the SNOMED CT observable that names the general micturition/urination characteristic. This
+        is the closest standard equivalent: the direct SNOMED CT 364196001 28278009 is INACTIVE
+        (retired 2017-01-31) and was rejected; 364196001 is the active umbrella micturition-feature
+        observable whose children include 364197005, 364198000, 364199008. Broader rather than
+        exact: ICF b620 is a multi-child function block (b6200-b6209) bundling voiding, frequency
+        AND continence where 364196001 is a single micturition-feature observable; the target names
+        the central act-family but does not subsume the continence sub-function (which maps to its
+        own target 405002008). High tier : direct term-and-scope match ([SCT 364196001] = urination
+        functions), one-level-broader in granularity, term-verified active, no independent Athena
+        crosswalk re-verified.
         """
 }
 mapping "b6200.1" source="b6200" target="SNOMED_CT:249278006" \
         relationship=source_is_narrower_than_target {
     confidence 0.03 scheme="vocabmod-se-confidence@1"
     comment "en" """
-        Source b6200 SNOMED CT 249278006 = ICF b6200: the specific body function of URINATION / BLADDER
-        EMPTYING — (the voiding/emptying act), per WHO ICF definition. Target =, active RF2 production
-        20260701, the SNOMED CT function-oriented observable that names the ability to pass urine (the
-        function framing matching ICF's perspective). This is the closest standard equivalent and the
-        function-oriented framing (an ability, not a contractile event); sibling 130952000 is the
-        detrusor-contraction mechanism (narrower, mechanical), 48089003 is the inhibitory control (one
-        sub-aspect), and 17328006 is the flow-rate characteristic. Broader rather than exact: 249278006
-        is an ability/status framing where ICF b6200 frames bladder emptying as the physiological
-        voiding function (the act of transferring urine out); the target fully contains the source
-        domain but is one level away in model framing (ability vs function). High tier : direct
-        term-and-scope match (ability to pass urine = bladder-emptying function), one-level-broader in
-        model framing, term-verified active, no independent Athena crosswalk re-verified.
+        Source b6200 SNOMED CT 249278006 = ICF b6200: the specific body function of URINATION /
+        BLADDER EMPTYING — (the voiding/emptying act), per WHO ICF definition. Target =, active RF2
+        production 20260701, the SNOMED CT function-oriented observable that names the ability to
+        pass urine (the function framing matching ICF's perspective). This is the closest standard
+        equivalent and the function-oriented framing (an ability, not a contractile event); sibling
+        130952000 is the detrusor-contraction mechanism (narrower, mechanical), 48089003 is the
+        inhibitory control (one sub-aspect), and 17328006 is the flow-rate characteristic. Broader
+        rather than exact: 249278006 is an ability/status framing where ICF b6200 frames bladder
+        emptying as the physiological voiding function (the act of transferring urine out); the
+        target fully contains the source domain but is one level away in model framing (ability vs
+        function). High tier : direct term-and-scope match ([SCT 249278006] = bladder-emptying
+        function), one-level-broader in model framing, term-verified active, no independent Athena
+        crosswalk re-verified.
         """
 }
 mapping "b6201.1" source="b6201" target="SNOMED_CT:364198000" \
         relationship=source_is_narrower_than_target {
     confidence 0.87 scheme="vocabmod-se-confidence@1"
     comment "en" """
-        Source b6201 SNOMED CT 364198000 = ICF b6201: the specific body function of URINATION FREQUENCY —
-        the physiological function governing the frequency of urination / micturition, per WHO ICF
-        definition. Target =, active RF2 production 20260701, the direct SNOMED CT observable that names
-        urination frequency (child of 364196001). This is the closest standard equivalent; the valued
-        correlates (increased/decreased frequency) sit beneath as findings. Broader rather than exact:
-        SNOMED CT models urination frequency as an OBSERVABLE (the assessed rate) where ICF b6201 frames it
-        as a FUNCTION (the physiological mechanism governing voiding frequency); the observable fully
-        contains the source domain but is one level away in model framing. High tier : direct
-        term-and-scope match (frequency of urination = urination-frequency function), one-level-broader
-        in model framing, term-verified active, no independent Athena crosswalk re-verified.
+        Source b6201 SNOMED CT 364198000 = ICF b6201: the specific body function of URINATION
+        FREQUENCY — the physiological function governing the frequency of urination / micturition,
+        per WHO ICF definition. Target =, active RF2 production 20260701, the direct SNOMED CT
+        observable that names urination frequency (child of 364196001). This is the closest standard
+        equivalent; the valued correlates (increased/decreased frequency) sit beneath as findings.
+        Broader rather than exact: SNOMED CT models urination frequency as an OBSERVABLE (the
+        assessed rate) where ICF b6201 frames it as a FUNCTION (the physiological mechanism
+        governing voiding frequency); the observable fully contains the source domain but is one
+        level away in model framing. High tier : direct term-and-scope match ([SCT 364198000] =
+        urination-frequency function), one-level-broader in model framing, term-verified active, no
+        independent Athena crosswalk re-verified.
         """
 }
 mapping "b6202.1" source="b6202" target="SNOMED_CT:405002008" \
@@ -175,17 +179,17 @@ mapping "b630.1" source="b630" target="SNOMED_CT:364189003" \
     confidence 0.87 scheme="vocabmod-se-confidence@1"
     comment "en" """
         Source b630 SNOMED CT 364189003 = ICF b630: the body functions of SENSATIONS ASSOCIATED WITH
-        URINARY FUNCTIONS — sensations such as feeling of urgency, of bladder fullness, of incomplete
-        emptying, per WHO ICF definition. Target =, active RF2 production 20260701, the direct SNOMED CT
-        observable that names bladder sensation; the related child 364199008 is the urge/desire
-        sensation (a sub-aspect). This is the closest standard equivalent; no dedicated observable
-        exists and 364189003 is the only bladder-sensation observable. Broader rather than exact:
-        364189003 is the bladder-sensation observable where ICF b630 spans sensations across ALL urinary
-        functions (urgency, fullness, incomplete-emptying sensation, not just bladder sensation); the
-        target names the dominant sensation axis but the source's scope includes non-bladder urinary
-        sensations. High tier : direct term-and-scope match (sensation of urinary bladder = sensations
-        associated with urinary functions), one-level-broader in scope, term-verified active, no
-        independent Athena crosswalk re-verified.
+        URINARY FUNCTIONS — sensations such as feeling of urgency, of bladder fullness, of
+        incomplete emptying, per WHO ICF definition. Target =, active RF2 production 20260701, the
+        direct SNOMED CT observable that names bladder sensation; the related child 364199008 is the
+        urge/desire sensation (a sub-aspect). This is the closest standard equivalent; no dedicated
+        observable exists and 364189003 is the only bladder-sensation observable. Broader rather
+        than exact: 364189003 is the bladder-sensation observable where ICF b630 spans sensations
+        across ALL urinary functions (urgency, fullness, incomplete-emptying sensation, not just
+        bladder sensation); the target names the dominant sensation axis but the source's scope
+        includes non-bladder urinary sensations. High tier : direct term-and-scope match ([SCT
+        364189003] = sensations associated with urinary functions), one-level-broader in scope,
+        term-verified active, no independent Athena crosswalk re-verified.
         """
 }
 assessment "b639.omop" source="b639" outcome=no_match target-system="OMOP_EXT"
@@ -336,17 +340,18 @@ mapping "b6502.1" source="b6502" target="SNOMED_CT:364308001" \
         relationship=source_is_narrower_than_target {
     confidence 0.71 scheme="vocabmod-se-confidence@1"
     comment "en" """
-        Source b6502 SNOMED CT 364308001 = ICF b6502: the specific body function of the DEGREE/AMOUNT of
-        menstrual bleeding (the menstrual-flow quantity function, a child of b650). Target =, active RF2
-        production 20260701, the direct SNOMED CT observable that names the quantity of menstrual blood
-        loss. This is the closest standard equivalent; the finding correlate 248970003 is its valued
-        form, and 161715007/161720007 cover the duration axis rather than quantity. Broader rather than
-        exact: SNOMED CT models menstrual-blood-loss quantity as an OBSERVABLE (the measured amount) where
-        ICF b6502 frames it as a FUNCTION (the physiological mechanism governing bleeding degree), and
-        the observable fully contains the source domain but is one level away in model framing; there is
-        no dedicated observable. High tier : direct term-and-scope match (quantity of menstrual blood
-        loss = degree of menstrual bleeding) verified active in the mirror, one-level-broader in model
-        framing, no independent Athena crosswalk re-verified.
+        Source b6502 SNOMED CT 364308001 = ICF b6502: the specific body function of the
+        DEGREE/AMOUNT of menstrual bleeding (the menstrual-flow quantity function, a child of b650).
+        Target =, active RF2 production 20260701, the direct SNOMED CT observable that names the
+        quantity of menstrual blood loss. This is the closest standard equivalent; the finding
+        correlate 248970003 is its valued form, and 161715007/161720007 cover the duration axis
+        rather than quantity. Broader rather than exact: SNOMED CT models menstrual-blood-loss
+        quantity as an OBSERVABLE (the measured amount) where ICF b6502 frames it as a FUNCTION (the
+        physiological mechanism governing bleeding degree), and the observable fully contains the
+        source domain but is one level away in model framing; there is no dedicated observable. High
+        tier : direct term-and-scope match ([SCT 364308001] = degree of menstrual bleeding) verified
+        active in the mirror, one-level-broader in model framing, no independent Athena crosswalk
+        re-verified.
         """
 }
 mapping "b6503.1" source="b6503" target="SNOMED_CT:20016009" \
@@ -389,18 +394,19 @@ mapping "b660.1" source="b660" target="SNOMED_CT:118255001" \
         relationship=source_is_narrower_than_target {
     confidence 0.87 scheme="vocabmod-se-confidence@1"
     comment "en" """
-        Source b660 SNOMED CT 118255001 = ICF b660: the body functions of REPRODUCTION — the functions
-        involved in human reproduction (per WHO ICF definition), with children b6600 fertility, b6601
-        pregnancy, b6602 childbirth, b6603 milk production. Target =, active RF2 production 20260701,
-        the direct SNOMED CT observable that names reproductive function overall. This is the closest
-        standard equivalent; the sex-specific children 66523006 and 61923000 sit beneath it. Broader
-        rather than exact: ICF b660 is a multi-child function block (b6600-b6603) bundling fertility,
-        pregnancy, childbirth AND lactation, where is a single observable for reproductive function; the
-        target names the central reproductive axis but does not subsume the
-        pregnancy/childbirth/lactation sub-functions (which have their own SNOMED CT observables), so it
-        stands broader as the single best umbrella for the block. High tier : direct term-and-scope
-        match (reproductive function = reproduction functions) verified active in the mirror,
-        one-level-broader in model granularity, no independent Athena crosswalk re-verified.
+        Source b660 SNOMED CT 118255001 = ICF b660: the body functions of REPRODUCTION — the
+        functions involved in human reproduction (per WHO ICF definition), with children b6600
+        fertility, b6601 pregnancy, b6602 childbirth, b6603 milk production. Target =, active RF2
+        production 20260701, the direct SNOMED CT observable that names reproductive function
+        overall. This is the closest standard equivalent; the sex-specific children 66523006 and
+        61923000 sit beneath it. Broader rather than exact: ICF b660 is a multi-child function block
+        (b6600-b6603) bundling fertility, pregnancy, childbirth AND lactation, where is a single
+        observable for reproductive function; the target names the central reproductive axis but
+        does not subsume the pregnancy/childbirth/lactation sub-functions (which have their own
+        SNOMED CT observables), so it stands broader as the single best umbrella for the block. High
+        tier : direct term-and-scope match ([SCT 118255001] = reproduction functions) verified
+        active in the mirror, one-level-broader in model granularity, no independent Athena
+        crosswalk re-verified.
         """
 }
 mapping "b6600.1" source="b6600" target="SNOMED_CT:397594008" \

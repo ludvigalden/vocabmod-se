@@ -64,8 +64,14 @@ Copyright Act's quotation right; RETTS triage titles are not quoted.
 The names the corpus carries as designations are SCB's register names
 (CC0), NPU terms under their terms of use, this project's own English
 renderings of the KVÅ codes, and the laboratory catalogue titles.
-Licensed terminologies (SNOMED CT, LOINC, MedDRA, UCUM) are referenced
-by code only. The terms for each source are in [LICENSE](LICENSE).
+SNOMED CT, LOINC, MedDRA, and UCUM are licensed terminologies. The
+mappings reference their codes, and the corpus carries no list of their
+names. Comments and rationales normally point to a SNOMED CT concept by
+its code, written `[SCT 84340007]` where a sentence needs it. Their
+descriptions of a source code or a concept can use the same wording as a
+SNOMED CT term, and some rationales quote the LOINC name of a code they
+judged. ATC belongs to the WHO Collaborating Centre for Drug Statistics
+Methodology. The terms for each source are in [LICENSE](LICENSE).
 
 ## Layout
 
@@ -148,8 +154,9 @@ them.
 Cross-system claims whose source and target are both external (the
 SNOMED–EDQM dose-form mappings) live as a mappings tree under
 `drug/SNOMED_CT-EDQM/`. Licensed and private systems (SNOMED CT, LOINC,
-MedDRA, the OMOP concepts, the external public systems) are declared in
-`_registry/external.kdl` — defined nowhere, referenced by code only.
+MedDRA, the OMOP concepts, the other external systems) are declared in
+`_registry/external.kdl` and defined nowhere: the mappings reference
+their codes.
 `OMOP_CUSTOM` declares this project's own reserved OMOP custom-concept
 id space (the 2.1-billion bands) beside it; the bands are declared as
 `custom-id-range` records, and a committed binding falling outside
@@ -495,7 +502,8 @@ Where the codes come from; NPU designations are reproduced under the NPU
 terms with attribution, SCB data is CC0, RxNorm names are U.S. public
 domain with NLM acknowledgement, and Orphanet codes are reused under
 CC BY 4.0 with the attribution LICENSE gives. SNOMED CT, LOINC, MedDRA,
-and UCUM are referenced by code only. [LICENSE](LICENSE) states the
+UCUM, and ATC belong to their owners and keep their terms; the
+CC BY 4.0 license does not cover them. [LICENSE](LICENSE) states the
 terms per source, with the full license texts in [LICENSES/](LICENSES)
 and machine-readable records in `vocab/_registry/external.kdl`
 and `agents.kdl`.

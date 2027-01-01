@@ -9,7 +9,7 @@ release "20251130" system="SNOMED_CT" edition="SE1000052"
 // code-only so Swedish-extension SCTIDs can be named as mapping
 // endpoints without their definitions: it ships in edition SE1000052
 // with the SNOMED CT release above, and its synonyms and descriptions are
-// licensed and never land in this tree.
+// licensed and not carried here.
 system "SNOMED_CT_SE_EXT" kind=terminology distribution=reference-only \
         license="snomed-ct-affiliate" {
     name "en" "SNOMED CT Swedish extension"
@@ -27,16 +27,18 @@ system "OMOP_CUSTOM" kind=vocabulary distribution=reference-only \
         publisher="ludvig-alden" {
     name "en" "vocabmod-se local OMOP custom concepts (reserved id bands)"
 }
-// LOINC terms carry the Regenstrief licence: codes only.
+// LOINC is under the Regenstrief licence: codes as endpoints; some
+// rationales quote the name of a code they judged (LICENSE, section 4).
 system "LOINC" kind=terminology distribution=reference-only {
     name "en" "LOINC"
 }
-// MedDRA is licensed by the MSSO: codes only, like SNOMED CT and LOINC.
+// MedDRA is licensed by the MSSO: codes as endpoints.
 system "MEDDRA" kind=terminology distribution=reference-only license="meddra" {
     name "en" "MedDRA"
 }
-// Public systems defined upstream and not in this tree: referenced by
-// code, like reference-only systems, but free of licence constraints.
+// Systems defined upstream and not in this tree: referenced by code,
+// like reference-only systems. Their owners' terms apply; those of ATC
+// are in LICENSE, section 6.
 system "ATC" kind=classification distribution=external publisher="int.who" {
     name "en" "WHO Anatomical Therapeutic Chemical classification"
 }

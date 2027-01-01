@@ -17,14 +17,14 @@ mapping "b440.1" source="b440" target="SNOMED_CT:78064003" \
     comment "en" """
         Source b440 SNOMED CT 78064003 (Respiration functions) = ICF b440: the body functions of
         respiration/breathing, including b4400 respiratory rate, b4401 respiratory rhythm, b4402
-        respiratory depth. Target =, active RF2 production. This is the direct SNOMED CT observable that
-        captures respiration-as-a-function and is the closest standard equivalent of ICF b440; its
-        parent is 3709003 is 246464006 grouping, and its siblings/valued correlates include 45804006,
-        86290005 (b4400), 48064009 (b4401). Broader rather than exact only because ICF b440 is a
-        multi-child function block (b4400-b4402) where the SNOMED CT concept is a single flat observable,
-        and ICF uses (Andningsfunktioner) vs SNOMED CT. High tier : direct term-and-scope match
-        (respiratory function = respiration functions) verified active in the mirror, but
-        one-level-broader in model granularity with no independent Athena crosswalk re-verified.
+        respiratory depth. Target =, active RF2 production. This is the direct SNOMED CT observable
+        that captures respiration-as-a-function and is the closest standard equivalent of ICF b440;
+        its parent is 3709003 is 246464006 grouping, and its siblings/valued correlates include
+        45804006, 86290005 (b4400), 48064009 (b4401). Broader rather than exact only because ICF
+        b440 is a multi-child function block (b4400-b4402) where the SNOMED CT concept is a single
+        flat observable, and ICF uses (Andningsfunktioner) vs SNOMED CT. High tier : direct
+        term-and-scope match ([SCT 78064003] = respiration functions) verified active in the mirror,
+        but one-level-broader in model granularity with no independent Athena crosswalk re-verified.
         """
 }
 mapping "b440-b449.1" source="b440-b449" target="SNOMED_CT:78064003" \
@@ -61,16 +61,16 @@ mapping "b4401.1" source="b4401" target="SNOMED_CT:48064009" \
     comment "en" """
         Source b4401 SNOMED CT 48064009 (Funktioner för andningsrytm) = ICF b4401 Respiration rhythm
         functions: the respiration sub-function of the rhythmic pattern of breathing (regularity and
-        timing of the breathing cycle). Target =, active RF2 production. This is the direct SNOMED CT
-        function observable that names respiratory rhythm as a function; it is the functional observable
-        where 5467003 is its valued correlate, and 248582003 is the sibling assessment-axis observable.
-        Broader rather than exact: ICF b4401 (respiration rhythm) and are denotationally the same
-        clinical concept, but the SNOMED CT concept is modelled as a single flat function observable
-        against ICF's multi-aspect rhythm function (regularity, pattern, timing), so one-level-broader
-        in model granularity. High tier : direct term-and-scope match (respiratory rhythm =
-        andningsrytm) verified active in the mirror, but one-level-broader with no independent
-        crosswalk. (248582003; 48064009 chosen as it is the explicit function observable, matching the
-        ICF function framing.)
+        timing of the breathing cycle). Target =, active RF2 production. This is the direct SNOMED
+        CT function observable that names respiratory rhythm as a function; it is the functional
+        observable where 5467003 is its valued correlate, and 248582003 is the sibling
+        assessment-axis observable. Broader rather than exact: ICF b4401 (respiration rhythm) and
+        are denotationally the same clinical concept, but the SNOMED CT concept is modelled as a
+        single flat function observable against ICF's multi-aspect rhythm function (regularity,
+        pattern, timing), so one-level-broader in model granularity. High tier : direct
+        term-and-scope match ([SCT 48064009] = andningsrytm) verified active in the mirror, but
+        one-level-broader with no independent crosswalk. (248582003; 48064009 chosen as it is the
+        explicit function observable, matching the ICF function framing.)
         """
 }
 mapping "b4402.1" source="b4402" target="SNOMED_CT:271626009" \
@@ -162,17 +162,18 @@ mapping "b450.1" source="b450" target="SNOMED_CT:78064003" \
         relationship=source_is_narrower_than_target {
     confidence 0.71 scheme="vocabmod-se-confidence@1"
     comment "en" """
-        Source b450 SNOMED CT 78064003 = ICF b450: the ICF block of (b4500-b4509), grouping the subsidiary
-        respiratory-function children: mouth breathing (b4500), cough (b4501), sneeze (b4502), yawn
-        (b4503), functions related to respiratory mucus (b4504). Target =, active RF2 production, the
-        direct SNOMED CT observable capturing respiratory-system functions overall. This is the closest
-        standard equivalent of the ICF b450 grouping; it sits above the b4500-b4504 children in the
-        observable hierarchy. Broader rather than exact only because ICF b450 is a multi-child function
-        block (b4500-b4509) where is a single flat observable, and the ICF block bundles several
-        sub-functions (cough/sneeze/yawn/mucus) that SNOMED CT models as separate findings/observables
-        rather than under one concept. High tier : direct term-and-scope match (respiratory function =
-        additional respiratory functions) verified active in the mirror, but one-level-broader in model
-        granularity with no independent Athena crosswalk re-verified.
+        Source b450 SNOMED CT 78064003 = ICF b450: the ICF block of (b4500-b4509), grouping the
+        subsidiary respiratory-function children: mouth breathing (b4500), cough (b4501), sneeze
+        (b4502), yawn (b4503), functions related to respiratory mucus (b4504). Target =, active RF2
+        production, the direct SNOMED CT observable capturing respiratory-system functions overall.
+        This is the closest standard equivalent of the ICF b450 grouping; it sits above the
+        b4500-b4504 children in the observable hierarchy. Broader rather than exact only because ICF
+        b450 is a multi-child function block (b4500-b4509) where is a single flat observable, and
+        the ICF block bundles several sub-functions (cough/sneeze/yawn/mucus) that SNOMED CT models
+        as separate findings/observables rather than under one concept. High tier : direct
+        term-and-scope match ([SCT 78064003] = additional respiratory functions) verified active in
+        the mirror, but one-level-broader in model granularity with no independent Athena crosswalk
+        re-verified.
         """
 }
 assessment "b450-b469.omop" source="b450-b469" outcome=no_match \
@@ -181,16 +182,17 @@ mapping "b4500.1" source="b4500" target="SNOMED_CT:77329001" \
         relationship=source_is_narrower_than_target {
     confidence 0.87 scheme="vocabmod-se-confidence@1"
     comment "en" """
-        Source b4500 SNOMED CT 77329001 = ICF b4500: the body function of breathing through the mouth (the
-        respiratory sub-function of mouth breathing, distinct from nasal breathing). Target =, active
-        RF2 production. This is the direct SNOMED CT concept that names mouth breathing; sibling concepts
-        (110289004, 110290008 due to nasal obstruction, 110291007 chronic) are its qualified variants.
-        Broader rather than exact: SNOMED CT models mouth breathing as a FINDING (a clinical observation)
-        whereas ICF b4500 frames it as a FUNCTION (the physiological act); the finding concept fully
-        contains the source domain but is modelled one level away as an observation rather than as the
-        function itself, and there is no SNOMED CT observable. High tier : direct term-and-scope match
-        (mouth breathing = function of breathing through the mouth) verified active in the mirror, no
-        independent Athena crosswalk re-verified, one-level-broader in model framing.
+        Source b4500 SNOMED CT 77329001 = ICF b4500: the body function of breathing through the
+        mouth (the respiratory sub-function of mouth breathing, distinct from nasal breathing).
+        Target =, active RF2 production. This is the direct SNOMED CT concept that names mouth
+        breathing; sibling concepts (110289004, 110290008 due to nasal obstruction, 110291007
+        chronic) are its qualified variants. Broader rather than exact: SNOMED CT models mouth
+        breathing as a FINDING (a clinical observation) whereas ICF b4500 frames it as a FUNCTION
+        (the physiological act); the finding concept fully contains the source domain but is
+        modelled one level away as an observation rather than as the function itself, and there is
+        no SNOMED CT observable. High tier : direct term-and-scope match ([SCT 77329001] = function
+        of breathing through the mouth) verified active in the mirror, no independent Athena
+        crosswalk re-verified, one-level-broader in model framing.
         """
 }
 mapping "b4501.1" source="b4501" target="SNOMED_CT:49727002" \
@@ -293,13 +295,14 @@ mapping "b455.1" source="b455" target="SNOMED_CT:248243004" \
         Source b455 SNOMED CT 248243004 = ICF b455: the body functions of EXERCISE TOLERANCE —
         cardiovascular and respiratory capacity as required for enduring physical exertion (per WHO
         definition), with children b4550 general physical endurance, b4551 aerobic capacity, b4552
-        fatiguability. Target =, active RF2 production, the direct SNOMED CT observable that names exercise
-        tolerance. This is the closest standard equivalent; sibling findings (267044007, 365386006) are
-        its valued correlates. Broader rather than exact only because ICF b455 is a multi-child function
-        block (b4550-b4552) where is a single flat observable, and there is no independent Athena
-        crosswalk re-verified (web research confirms no official WHO/SNOMED CT-International 1:1 crossmap
-        exists for b455; citation below). High tier : direct term-and-scope match (exercise tolerance =
-        tolerance for physical work) verified active in the mirror.
+        fatiguability. Target =, active RF2 production, the direct SNOMED CT observable that names
+        exercise tolerance. This is the closest standard equivalent; sibling findings (267044007,
+        365386006) are its valued correlates. Broader rather than exact only because ICF b455 is a
+        multi-child function block (b4550-b4552) where is a single flat observable, and there is no
+        independent Athena crosswalk re-verified (web research confirms no official WHO/SNOMED
+        CT-International 1:1 crossmap exists for b455; citation below). High tier : direct
+        term-and-scope match ([SCT 248243004] = tolerance for physical work) verified active in the
+        mirror.
         """
 }
 mapping "b4550.1" source="b4550" target="SNOMED_CT:248243004" \

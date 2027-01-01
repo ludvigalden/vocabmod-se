@@ -58,9 +58,9 @@ mapping "M328W.1" source="M328W" target="55464009" \
     confidence 0.87 scheme="vocabmod-se-confidence@1"
     comment "en" """
         Source M328W SNOMED CT 55464009 = Swedish extension equivalent to ICD-10 M32.8. The Athena
-        crosswalk for M32.8 (concept 45572445) -> 257628 (Systemic lupus erythematosus). The target
-        fully subsumes the residual source bucket. Broader map: the parent SLE concept subsumes every.
-        High tier: verified crosswalk at the M32.8 level; one level broader.
+        crosswalk for M32.8 (concept 45572445) -> 257628. The target fully subsumes the residual
+        source bucket. Broader map: the parent SLE concept subsumes every. High tier: verified
+        crosswalk at the M32.8 level; one level broader.
         """
 }
 mapping "M350A.1" source="M350A" target="83901003" relationship=equivalent {
@@ -253,14 +253,14 @@ mapping "M510K.1" source="M510K" target="34139004" relationship=equivalent {
 mapping "M511J.1" source="M511J" target="202734002" relationship=equivalent {
     confidence 0.71 scheme="vocabmod-se-confidence@1"
     comment "en" """
-        Source M511J = Swedish extension of ICD-10 M51.1 (Lumbar and other intervertebral disc disorders
-        with radiculopathy) specifying thoracic region with radiculitis. SNOMED CT 4069204 = (202734002),
-        standard Disorder concept. The ICD10 M51.1 crosswalk targets are 75344 (Intervertebral disc
-        disorder) and 4216397 (Nerve root disorder), both region-agnostic; the regional SNOMED CT
+        Source M511J = Swedish extension of ICD-10 M51.1 (Lumbar and other intervertebral disc
+        disorders with radiculopathy) specifying thoracic region with radiculitis. SNOMED CT 4069204
+        = (202734002), standard Disorder concept. The ICD10 M51.1 crosswalk targets are 75344
+        (Intervertebral disc disorder) and 4216397, both region-agnostic; the regional SNOMED CT
         descendant is a closer semantic match for the thoracic-region Swedish extension. Disc
-        degeneration/herniation with radiculitis maps cleanly to disc disorder with radiculopathy. High
-        (not) because the Swedish SNOMED CT 202734002 (radiculitis) maps to and the source bundles
-        degeneration/herniation where target specifies prolapse.
+        degeneration/herniation with radiculitis maps cleanly to disc disorder with radiculopathy.
+        High (not) because the Swedish SNOMED CT 202734002 (radiculitis) maps to and the source
+        bundles degeneration/herniation where target specifies prolapse.
         """
 }
 mapping "M511K.1" source="M511K" target="202735001" relationship=equivalent {
@@ -482,11 +482,11 @@ mapping "M663B.1" source="M663B" target="414872006" relationship=equivalent {
     confidence 0.71 scheme="vocabmod-se-confidence@1"
     comment "en" """
         Source M663B = Swedish extension of M66.3 (Spontaneous rupture of flexor tendons) explicitly
-        naming biceps in shoulder/upper arm. SNOMED CT 76201 = (414872006), standard Disorder concept.
-        Biceps brachii is the flexor of the elbow/upper arm; SNOMED CT 414872006 and are clinically
-        equivalent rupture mechanisms. SNOMED CT 4188441 (Spontaneous rupture of flexor tendons, the M66.3
-        crosswalk parent) is a broader alternative; 76201 is the biceps-specific descendant-equivalent.
-        High tier rather than because vs framing and the SNOMED CT concept is generic to upper arm, not
+        naming biceps in shoulder/upper arm. SNOMED CT 76201 = (414872006), standard Disorder
+        concept. Biceps brachii is the flexor of the elbow/upper arm; SNOMED CT 414872006 and are
+        clinically equivalent rupture mechanisms. SNOMED CT 4188441 (the M66.3 crosswalk parent) is
+        a broader alternative; 76201 is the biceps-specific descendant-equivalent. High tier rather
+        than because vs framing and the SNOMED CT concept is generic to upper arm, not
         shoulder-specific.
         """
 }
@@ -524,57 +524,53 @@ mapping "M663G.1" source="M663G" target="415575007" \
     confidence 0.71 scheme="vocabmod-se-confidence@1"
     comment "en" """
         Source M663G SNOMED CT 415575007 = spontaneous rupture of flexor tendon, knee/lower leg (SE
-        extension of ICD-10 M66.3). Target SNOMED CT 4188441 (415575007) = Spontaneous rupture of flexor
-        tendons, the Athena target for the parent M66.3. No site-specific spontaneous flexor tendon
-        rupture concept exists for knee/lower leg, so the parent concept is the best standard target and
-        fully subsumes the source (broader). High tier: parent crosswalk verified, one-level breadth
-        mismatch.
+        extension of ICD-10 M66.3). Target SNOMED CT 4188441 (415575007), the Athena target for the
+        parent M66.3. No site-specific spontaneous flexor tendon rupture concept exists for
+        knee/lower leg, so the parent concept is the best standard target and fully subsumes the
+        source (broader). High tier: parent crosswalk verified, one-level breadth mismatch.
         """
 }
 mapping "M663H.1" source="M663H" target="415575007" \
         relationship=source_is_narrower_than_target {
     confidence 0.71 scheme="vocabmod-se-confidence@1"
     comment "en" """
-        Source M663H SNOMED CT 415575007 = spontaneous rupture of flexor tendon, ankle/foot (SE extension
-        of M66.3). Target SNOMED CT 4188441 (415575007) = Spontaneous rupture of flexor tendons.
-        (209784008) exists but is not a concept; the parent spontaneous concept is the best defensible
-        standard target and fully subsumes the source. High tier: parent crosswalk verified, one-level
-        breadth mismatch.
+        Source M663H SNOMED CT 415575007 = spontaneous rupture of flexor tendon, ankle/foot (SE
+        extension of M66.3). Target SNOMED CT 4188441 (415575007). (209784008) exists but is not a
+        concept; the parent spontaneous concept is the best defensible standard target and fully
+        subsumes the source. High tier: parent crosswalk verified, one-level breadth mismatch.
         """
 }
 mapping "M674D.1" source="M674D" target="287029002" relationship=equivalent {
     confidence 1 scheme="vocabmod-se-confidence-unassessable@1"
     comment "en" """
-        Source M674D SNOMED CT 287029002 = ganglion of wrist/hand (SE extension of M67.4). Target SNOMED CT
-        4117691 (287029002) = Ganglion/synovial cyst - wrist. The SE code combines wrist+hand but the
-        wrist site concept is the clinically dominant component; the ICD-10-CM equivalent M67.4X1 maps
-        (4115166), but the SE phrase is led by the wrist site. Exact term-and-scope match for the wrist
-        component; wrist target chosen as primary because is named first in the SE code. Equivalent
-        tier.
+        Source M674D SNOMED CT 287029002 = ganglion of wrist/hand (SE extension of M67.4). Target
+        SNOMED CT 4117691 (287029002). The SE code combines wrist+hand but the wrist site concept is
+        the clinically dominant component; the ICD-10-CM equivalent M67.4X1 maps (4115166), but the
+        SE phrase is led by the wrist site. Exact term-and-scope match for the wrist component;
+        wrist target chosen as primary because is named first in the SE code. Equivalent tier.
         """
 }
 mapping "M674H.1" source="M674H" target="287033009" relationship=equivalent {
     confidence 0.03 scheme="vocabmod-se-confidence@1"
     comment "en" """
-        Source M674H SNOMED CT 287033009 = ganglion of ankle/foot (SE extension of M67.4). Target SNOMED CT
-        4118010 (287033009) = Ganglion/synovial cyst - ankle/foot. Exact scope match: SNOMED CT concept
-        explicitly covers ankle and foot combined, mirroring the SE source.
+        Source M674H SNOMED CT 287033009 = ganglion of ankle/foot (SE extension of M67.4). Target
+        SNOMED CT 4118010 (287033009). Exact scope match: SNOMED CT concept explicitly covers ankle
+        and foot combined, mirroring the SE source.
         """
 }
 mapping "M674L.1" source="M674L" target="202098006" relationship=equivalent {
     confidence 0.03 scheme="vocabmod-se-confidence@1"
     comment "en" """
-        Source M674L SNOMED CT 202098006 = ganglion of lateral meniscus, knee/lower leg (SE extension of
-        M67.4). Target SNOMED CT 4117230 (202098006) = Cyst of lateral meniscus. and are clinically
-        equivalent designations for the same lesion. Exact scope match for the lateral-meniscus
-        component.
+        Source M674L SNOMED CT 202098006 = ganglion of lateral meniscus, knee/lower leg (SE
+        extension of M67.4). Target SNOMED CT 4117230 (202098006). and are clinically equivalent
+        designations for the same lesion. Exact scope match for the lateral-meniscus component.
         """
 }
 mapping "M674M.1" source="M674M" target="202083009" relationship=equivalent {
     confidence 0.03 scheme="vocabmod-se-confidence@1"
     comment "en" """
-        Source M674M SNOMED CT 202083009 = ganglion of medial meniscus, knee/lower leg (SE extension of
-        M67.4). Target SNOMED CT 4115689 (202083009) = Cyst of medial meniscus. Equivalent clinical
-        concept; exact scope match.
+        Source M674M SNOMED CT 202083009 = ganglion of medial meniscus, knee/lower leg (SE extension
+        of M67.4). Target SNOMED CT 4115689 (202083009). Equivalent clinical concept; exact scope
+        match.
         """
 }

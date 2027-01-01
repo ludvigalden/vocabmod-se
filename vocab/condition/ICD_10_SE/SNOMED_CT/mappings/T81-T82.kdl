@@ -25,10 +25,10 @@ mapping "T818W.1" source="T818W" target="116224001" \
         relationship=source_is_narrower_than_target {
     confidence 0.87 scheme="vocabmod-se-confidence@1"
     comment "en" """
-        Source T818W is a Swedish extension residual bucket for SNOMED CT 116224001 (WHO analogue T81.8).
-        Target SNOMED CT 442019 = Complication of procedure, reached via the Athena ICD10 T81.8 -> 442019
-        crosswalk. Target is a true ancestor but is a heterogeneous residual source, so confidence is
-        capped at low. Real doubt remains about whether 442019 fully captures the source's scope.
+        Source T818W is a Swedish extension residual bucket for SNOMED CT 116224001 (WHO analogue
+        T81.8). Target SNOMED CT 442019, reached via the Athena ICD10 T81.8 -> 442019 crosswalk.
+        Target is a true ancestor but is a heterogeneous residual source, so confidence is capped at
+        low. Real doubt remains about whether 442019 fully captures the source's scope.
         """
 }
 mapping "T823A.1" source="T823A" target="370512004" \
@@ -182,28 +182,28 @@ mapping "T828K.1" source="T828K" target="234200002" \
         relationship=source_is_narrower_than_target quality=100 {
     confidence 0.03 scheme="vocabmod-se-confidence@1"
     comment "en" """
-        SE-mirror sctid 234200002 is ACTIVE in RF2 20260701
-        (valid_end 2099-12-31, invalid_reason empty, mapping_provenance rf2); athena SNOMED CT omop
-        4125010. Source definition: T828K = Swedish national extension SNOMED CT 234200002 = aortoenteric
-        fistula as a complication of cardiac/vascular prosthesis, implant or graft (parent T82.8 = Other
-        specified complications of cardiac and vascular prosthetic devices, OMOP 45585258). Target
-        definition:, a fistula between a vascular graft and the enteric tract; its is-a parents in the
-        SE mirror are 234190001 (Disorder of vascular graft) and 38851006 (Fistula of intestine),
-        confirming the device-complication + enteric-fistula semantics. Why this target: a secondary
-        aortoenteric fistula (aortoenteric fistula following aortic prosthesis/graft placement) IS a
-        vascular-graft-enteric fistula — the aortic prosthesis is the vascular graft and the bowel
-        communication is the enteric fistula. This is the specific device-complication fistula concept;
-        405585001 is explicitly traumatic and does not apply. The target is broader than the source: it covers any vascular-graft enteric
-        fistula (not only aortoenteric), and the source additionally covers cardiac prostheses and
-        non-graft implants, so there is a small well-understood breadth mismatch on device type. Why
-        this tier (moderate): target is the best available standard concept and clinically defensible
-        for the dominant case (aortic graft enteric fistula), crosswalk-consistent with the established
-        T828* sibling pattern in the ICD-10-SE corpus (T828A-L map T82.8 Swedish extensions to specific
-        SNOMED CT complication concepts at - broader), but not independently crosswalk-verified for this
-        Swedish subcode (the athena T82.8 Maps-to edge targets only 43021974) and the target is broader
-        on device scope. A defensible active standard target exists, so the mapping carries no invalid_reason.
-        mapping_type broader (target subsumes the source on the fistula mechanism; source is a specific
-        instance of the target category).
+        SE-mirror sctid 234200002 is ACTIVE in RF2 20260701 (valid_end 2099-12-31, invalid_reason
+        empty, mapping_provenance rf2); athena SNOMED CT omop 4125010. Source definition: T828K =
+        Swedish national extension SNOMED CT 234200002 = aortoenteric fistula as a complication of
+        cardiac/vascular prosthesis, implant or graft (parent T82.8 = Other specified complications
+        of cardiac and vascular prosthetic devices, OMOP 45585258). Target definition:, a fistula
+        between a vascular graft and the enteric tract; its is-a parents in the SE mirror are
+        234190001 and 38851006, confirming the device-complication + enteric-fistula semantics. Why
+        this target: a secondary aortoenteric fistula (aortoenteric fistula following aortic
+        prosthesis/graft placement) IS a vascular-graft-enteric fistula — the aortic prosthesis is
+        the vascular graft and the bowel communication is the enteric fistula. This is the specific
+        device-complication fistula concept; 405585001 is explicitly traumatic and does not apply.
+        The target is broader than the source: it covers any vascular-graft enteric fistula (not
+        only aortoenteric), and the source additionally covers cardiac prostheses and non-graft
+        implants, so there is a small well-understood breadth mismatch on device type. Why this tier
+        (moderate): target is the best available standard concept and clinically defensible for the
+        dominant case (aortic graft enteric fistula), crosswalk-consistent with the established
+        T828* sibling pattern in the ICD-10-SE corpus (T828A-L map T82.8 Swedish extensions to
+        specific SNOMED CT complication concepts at - broader), but not independently
+        crosswalk-verified for this Swedish subcode (the athena T82.8 Maps-to edge targets only
+        43021974) and the target is broader on device scope. A defensible active standard target
+        exists, so the mapping carries no invalid_reason. mapping_type broader (target subsumes the
+        source on the fistula mechanism; source is a specific instance of the target category).
         """
 }
 mapping "T828L.1" source="T828L" target="417444002" \

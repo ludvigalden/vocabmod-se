@@ -25,8 +25,8 @@ Data and text are licensed under Creative Commons Attribution 4.0
 International (SPDX-License-Identifier: CC-BY-4.0; full text in
 LICENSES/CC-BY-4.0.txt): the registries under vocab/_registry/,
 the project-authored mapping assertions, comments, and designations (the
-English renderings of the KVÅ surgical and medical codes; quoted source
-titles excepted, see 8), the curation
+English renderings of the KVÅ surgical and medical codes; quoted titles
+and names of others excepted, see 2, 4, 6 and 8), the curation
 of the laboratory catalogue titles in lab/LAB_SE and lab/UNIT_SE (see
 9), the README and the other Markdown files at the repository root, and
 the data descriptor under content/. Attribute as: Ludvig Aldén,
@@ -44,8 +44,10 @@ below, with exactly what this tree carries of it.
 
 The base codes under vocab/condition/ICD_10 are referenced from
 WHO's International Statistical Classification of Diseases, 10th
-revision; the tree carries codes and hierarchy only — no WHO designation
-text is present in the committed corpus. The ICD-10 crosswalk collections
+revision; the tree carries codes and hierarchy, and no catalogue of WHO's
+designations. A mapping's comment may quote the English title of the
+category it discusses; such a title remains WHO's. The ICD-10 crosswalk
+collections
 (icd-10-snomed-ct, icd-10-meddra, icd-10-orphanet, icd-10-omop-snomed-ct,
 icd-10-omop-ext) are likewise not committed: WHO's ICD-10 license reserves
 crosswalks to ICD-10 to a separate written agreement, so that mapping
@@ -75,26 +77,33 @@ ORPHAcodes only, no Orphanet text. Attribution: "Orphanet: an online
 rare disease and orphan drug data base. © INSERM 1999. Available on
 http://www.orpha.net."
 
-4. Reference-only terminologies: codes, never text
+4. SNOMED CT, LOINC and MedDRA
 
 SNOMED CT and MedDRA are licensed terminologies whose license records
 in _registry/external.kdl mark them `distribution=reference-only` with
 redistribution prohibited. LOINC is likewise declared
 `distribution=reference-only` but carries no license record in the
 tree: LOINC terms remain governed by the Regenstrief LOINC license.
-None of the three has its text copied into this tree: their codes
-appear only as mapping endpoints, and each remains governed by its own
-license (SNOMED CT Affiliate License, the Regenstrief LOINC license,
-the MedDRA license held by the MSSO). Use of those codes requires your
-own license with the respective owner.
+The mappings reference the codes of all three, and the tree carries no
+list of their names. Each remains governed by its own license (SNOMED CT
+Affiliate License, the Regenstrief LOINC license, the MedDRA license held
+by the MSSO), and use of the codes is subject to that license. The
+CC BY 4.0 license of section 1 does not cover them.
+
+Comments and rationales normally point to a SNOMED CT concept by its
+code, written [SCT 84340007] where a sentence needs it. Their
+descriptions of a source code or a concept can use the same wording as a
+SNOMED CT term; no license over such a term is claimed or given here.
+Some rationales, most of them in the npu-loinc-retrieval collection,
+quote the LOINC name of a code they judged; those names remain under the
+LOINC license.
 
 This material includes SNOMED Clinical Terms® (SNOMED CT®) which is
 used by permission of the International Health Terminology Standards
 Development Organisation (IHTSDO). All rights reserved. The SNOMED CT
 Swedish extension (edition SE1000052) shares the SNOMED position: it is
-declared `SNOMED_SE_EXT` as reference-only, its concepts are referenced
-by SCTID alone, and its licensed synonyms and descriptions are never
-copied here.
+declared `SNOMED_CT_SE_EXT` as reference-only, and its concepts are
+referenced by SCTID.
 
 5. UCUM
 
@@ -107,8 +116,19 @@ not derivatives of it.
 
 6. Other external systems; OMOP; RxNorm
 
-ATC, NPL, EDQM, and ICD-10-CM are public systems referenced by
-code; no license constraint is recorded against them in the tree. OMOP_EXT
+ATC codes are referenced as mapping endpoints. The copyright in the
+ATC/DDD system belongs to the WHO Collaborating Centre for Drug Statistics
+Methodology, Oslo, Norway. Its terms
+(https://atcddd.fhi.no/copyright_disclaimer/, read 1 January 2027) require
+reference to the Centre, and do not allow copying and distribution for
+commercial purposes or changing or manipulating the material. The
+CC BY 4.0 license of section 1 covers this project's own mapping
+assertions, not the ATC system.
+
+NPL, EDQM, and ICD-10-CM codes are referenced as mapping endpoints, and
+comments in the icd-10-se-omop-icd-10-cm collection give ICD-10-CM
+titles. The tree holds no license record for these three; their owners'
+terms apply. OMOP_EXT
 (official OHDSI Athena extension concept ids) is likewise declared
 `distribution=reference-only` — referenced by numeric concept id only,
 with no English labels and no standard flags — with no license record;

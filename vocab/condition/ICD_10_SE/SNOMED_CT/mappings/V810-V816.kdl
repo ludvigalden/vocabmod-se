@@ -15,15 +15,15 @@ mapping "V8100.1" source="V8100" target="214878007" \
         relationship=source_is_narrower_than_target {
     confidence 0.87 scheme="vocabmod-se-confidence@1"
     comment "en" """
-        Source V8100 (ICD-10-SE) = SNOMED CT 214878007 36198007 = train operator/passenger injured in
-        collision with motor vehicle in nontraffic accident while doing sport/exercise. Swedish
-        extension of ICD-10 V81.0 (Athena 45756063). Base V81.0 has Athena crosswalk to SNOMED CT 4061041
-        (Motor vehicle nontraffic accident involving collision between motor vehicle and railway train,
-        SCTID 214878007) and 444074 (Victim of vehicular AND/OR traffic accident, SCTID 36198007).
-        4061041 is the primary target: specific to the V81.0 nontraffic train/motor-vehicle collision
-        type, one-level broader (drops Swedish activity context). 444074 is a broader secondary (general
-        vehicular accident victim). High/moderate tiers: 4061041 verified crosswalk with minimal breadth
-        loss; 444074 additionally loses the nontraffic-train-collision specificity.
+        Source V8100 (ICD-10-SE) = SNOMED CT 214878007 36198007 = train operator/passenger injured
+        in collision with motor vehicle in nontraffic accident while doing sport/exercise. Swedish
+        extension of ICD-10 V81.0 (Athena 45756063). Base V81.0 has Athena crosswalk to SNOMED CT
+        4061041 (Motor vehicle nontraffic accident involving collision between motor vehicle and
+        railway train, SCTID 214878007) and 444074 (SCTID 36198007). 4061041 is the primary target:
+        specific to the V81.0 nontraffic train/motor-vehicle collision type, one-level broader
+        (drops Swedish activity context). 444074 is a broader secondary (general vehicular accident
+        victim). High/moderate tiers: 4061041 verified crosswalk with minimal breadth loss; 444074
+        additionally loses the nontraffic-train-collision specificity.
         """
 }
 mapping "V8100.2" source="V8100" target="36198007" \
@@ -309,22 +309,22 @@ mapping "V8141.1" source="V8141" target="242085004" \
         relationship=source_is_narrower_than_target {
     confidence 0.71 scheme="vocabmod-se-confidence@1"
     comment "en" """
-        Source V8141 (Swedish ext of ICD-10 V81.4) = SNOMED CT 242085004. Parent V81.4 (concept 45595148)
-        has Athena crosswalk to SNOMED CT 4053559 (Injury while boarding or alighting from train, code
-        242085004). The activity suffix (leisure/free-time) is a Swedish external-cause dimension with
-        no OMOP/SNOMED CT standard representation; the clinically meaningful injury event is exactly
-        captured by 4053559, which subsumes all activity contexts. high: verified crosswalk on parent
-        V81.4, small breadth mismatch from dropped activity dimension; mapping_type broader (target
-        covers the injury axis, source is a more specific activity-qualified instance).
+        Source V8141 (Swedish ext of ICD-10 V81.4) = SNOMED CT 242085004. Parent V81.4 (concept
+        45595148) has Athena crosswalk to SNOMED CT 4053559 (code 242085004). The activity suffix
+        (leisure/free-time) is a Swedish external-cause dimension with no OMOP/SNOMED CT standard
+        representation; the clinically meaningful injury event is exactly captured by 4053559, which
+        subsumes all activity contexts. high: verified crosswalk on parent V81.4, small breadth
+        mismatch from dropped activity dimension; mapping_type broader (target covers the injury
+        axis, source is a more specific activity-qualified instance).
         """
 }
 mapping "V8142.1" source="V8142" target="242085004" \
         relationship=source_is_narrower_than_target {
     confidence 0.71 scheme="vocabmod-se-confidence@1"
     comment "en" """
-        Source V8142 = SNOMED CT 242085004. Same parent V81.4 crosswalk to SNOMED CT 4053559 (Injury while
-        boarding or alighting from train). Activity suffix is non-clinical external-cause metadata with
-        no OMOP representation. Target subsumes the injury axis; broader. per parent crosswalk.
+        Source V8142 = SNOMED CT 242085004. Same parent V81.4 crosswalk to SNOMED CT 4053559.
+        Activity suffix is non-clinical external-cause metadata with no OMOP representation. Target
+        subsumes the injury axis; broader. per parent crosswalk.
         """
 }
 mapping "V8143.1" source="V8143" target="242085004" \
@@ -363,28 +363,28 @@ mapping "V8150.1" source="V8150" target="213930003" \
         relationship=source_is_narrower_than_target {
     confidence 0.03 scheme="vocabmod-se-confidence@1"
     comment "en" """
-        Source V8150 = SNOMED CT 213930003. Parent V81.5 (concept 45756066) crosswalks only to broader
-        SNOMED CT 440896 (Railway accident)/444074 (Victim of vehicular accident). The more clinically
-        specific SNOMED CT 4058664 (Fall in, on or from train NOS, code 213930003) captures the
-        fall-in-train event denoted by. Activity suffix (sport) has no OMOP representation and is
-        dropped. moderate: best available specific target, no direct crosswalk on V81.5 to this concept
-        (parent crosswalk is to the broader 440896), equivalence looser. mapping_type broader: target
-        covers the fall-injury axis, source adds activity dimension.
+        Source V8150 = SNOMED CT 213930003. Parent V81.5 (concept 45756066) crosswalks only to
+        broader SNOMED CT 440896/444074 (Victim of vehicular accident). The more clinically specific
+        SNOMED CT 4058664 (code 213930003) captures the fall-in-train event denoted by. Activity
+        suffix (sport) has no OMOP representation and is dropped. moderate: best available specific
+        target, no direct crosswalk on V81.5 to this concept (parent crosswalk is to the broader
+        440896), equivalence looser. mapping_type broader: target covers the fall-injury axis,
+        source adds activity dimension.
         """
 }
 mapping "V8151.1" source="V8151" target="213930003" \
         relationship=source_is_narrower_than_target {
     confidence 0.03 scheme="vocabmod-se-confidence@1"
     comment "en" """
-        Source V8151 = SNOMED CT 213930003. SNOMED CT 4058664 (Fall in, on or from train NOS) is best clinical
-        target; activity suffix dropped; broader.
+        Source V8151 = SNOMED CT 213930003. SNOMED CT 4058664 is best clinical target; activity
+        suffix dropped; broader.
         """
 }
 mapping "V8152.1" source="V8152" target="213930003" \
         relationship=source_is_narrower_than_target {
     confidence 0.03 scheme="vocabmod-se-confidence@1"
     comment "en" """
-        Source V8152 = SNOMED CT 213930003. SNOMED CT 4058664 (Fall in, on or from train NOS); activity suffix
+        Source V8152 = SNOMED CT 213930003. SNOMED CT 4058664; activity suffix \
         dropped; broader.
         """
 }
@@ -392,7 +392,7 @@ mapping "V8153.1" source="V8153" target="213930003" \
         relationship=source_is_narrower_than_target {
     confidence 0.03 scheme="vocabmod-se-confidence@1"
     comment "en" """
-        Source V8153 = SNOMED CT 213930003. SNOMED CT 4058664 (Fall in, on or from train NOS); activity suffix
+        Source V8153 = SNOMED CT 213930003. SNOMED CT 4058664; activity suffix \
         dropped; broader.
         """
 }
@@ -400,7 +400,7 @@ mapping "V8154.1" source="V8154" target="213930003" \
         relationship=source_is_narrower_than_target {
     confidence 0.03 scheme="vocabmod-se-confidence@1"
     comment "en" """
-        Source V8154 = SNOMED CT 213930003. SNOMED CT 4058664 (Fall in, on or from train NOS); activity suffix
+        Source V8154 = SNOMED CT 213930003. SNOMED CT 4058664; activity suffix \
         dropped; broader.
         """
 }
@@ -408,25 +408,22 @@ mapping "V8158.1" source="V8158" target="213930003" \
         relationship=source_is_narrower_than_target {
     confidence 0.03 scheme="vocabmod-se-confidence@1"
     comment "en" """
-        Source V8158 = SNOMED CT 213930003. SNOMED CT 4058664 (Fall in, on or from train NOS); activity suffix
+        Source V8158 = SNOMED CT 213930003. SNOMED CT 4058664; activity suffix \
         dropped; broader.
         """
 }
 mapping "V8159.1" source="V8159" target="213930003" \
         relationship=source_is_narrower_than_target {
     confidence 0.03 scheme="vocabmod-se-confidence@1"
-    comment "en" """
-        Source V8159 = SNOMED CT 213930003. SNOMED CT 4058664 (Fall in, on or from \
-        train NOS); broader.
-        """
+    comment "en" "Source V8159 = SNOMED CT 213930003. SNOMED CT 4058664; broader."
 }
 mapping "V8160.1" source="V8160" target="213930003" \
         relationship=source_is_narrower_than_target {
     confidence 0.03 scheme="vocabmod-se-confidence@1"
     comment "en" """
-        Source V8160 = SNOMED CT 213930003. Parent V81.6 (concept 45595149) crosswalks only to broader
-        SNOMED CT 440896/444074. SNOMED CT 4058664 (Fall in, on or from train NOS, code 213930003) is the best
-        clinical target covering the fall-from-train event. Activity suffix dropped. moderate: no direct
+        Source V8160 = SNOMED CT 213930003. Parent V81.6 (concept 45595149) crosswalks only to
+        broader SNOMED CT 440896/444074. SNOMED CT 4058664 (code 213930003) is the best clinical
+        target covering the fall-from-train event. Activity suffix dropped. moderate: no direct
         crosswalk to this specific concept, but semantically precise.
         """
 }
@@ -434,7 +431,7 @@ mapping "V8161.1" source="V8161" target="213930003" \
         relationship=source_is_narrower_than_target {
     confidence 0.03 scheme="vocabmod-se-confidence@1"
     comment "en" """
-        Source V8161 = SNOMED CT 213930003. SNOMED CT 4058664 (Fall in, on or from train NOS); activity suffix
+        Source V8161 = SNOMED CT 213930003. SNOMED CT 4058664; activity suffix \
         dropped; broader.
         """
 }
@@ -442,7 +439,7 @@ mapping "V8162.1" source="V8162" target="213930003" \
         relationship=source_is_narrower_than_target {
     confidence 0.03 scheme="vocabmod-se-confidence@1"
     comment "en" """
-        Source V8162 = SNOMED CT 213930003. SNOMED CT 4058664 (Fall in, on or from train NOS); activity suffix
+        Source V8162 = SNOMED CT 213930003. SNOMED CT 4058664; activity suffix \
         dropped; broader.
         """
 }
@@ -450,7 +447,7 @@ mapping "V8163.1" source="V8163" target="213930003" \
         relationship=source_is_narrower_than_target {
     confidence 0.03 scheme="vocabmod-se-confidence@1"
     comment "en" """
-        Source V8163 = SNOMED CT 213930003. SNOMED CT 4058664 (Fall in, on or from train NOS); activity suffix
+        Source V8163 = SNOMED CT 213930003. SNOMED CT 4058664; activity suffix \
         dropped; broader.
         """
 }
@@ -458,7 +455,7 @@ mapping "V8164.1" source="V8164" target="213930003" \
         relationship=source_is_narrower_than_target {
     confidence 0.03 scheme="vocabmod-se-confidence@1"
     comment "en" """
-        Source V8164 = SNOMED CT 213930003. SNOMED CT 4058664 (Fall in, on or from train NOS); activity suffix
+        Source V8164 = SNOMED CT 213930003. SNOMED CT 4058664; activity suffix \
         dropped; broader.
         """
 }
@@ -466,15 +463,12 @@ mapping "V8168.1" source="V8168" target="213930003" \
         relationship=source_is_narrower_than_target {
     confidence 0.71 scheme="vocabmod-se-confidence@1"
     comment "en" """
-        Source V8168 = SNOMED CT 213930003. SNOMED CT 4058664 (Fall in, on or from train NOS); activity suffix
+        Source V8168 = SNOMED CT 213930003. SNOMED CT 4058664; activity suffix \
         dropped; broader.
         """
 }
 mapping "V8169.1" source="V8169" target="213930003" \
         relationship=source_is_narrower_than_target {
     confidence 0.03 scheme="vocabmod-se-confidence@1"
-    comment "en" """
-        Source V8169 = SNOMED CT 213930003. SNOMED CT 4058664 (Fall in, on or from \
-        train NOS); broader.
-        """
+    comment "en" "Source V8169 = SNOMED CT 213930003. SNOMED CT 4058664; broader."
 }
