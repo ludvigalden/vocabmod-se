@@ -42,6 +42,16 @@ som bedömdes ur de nationella klassifikationerna eller TLV:s
 publicerade listor, med källan angiven, enligt upphovsrättslagens
 citaträtt. Benämningar ur RETTS triage citeras inte.
 
+SNOMED CT, LOINC, MedDRA och UCUM är licensierade terminologier.
+Mappningarna hänvisar till deras koder, och samlingen innehåller ingen
+förteckning över deras benämningar. Kommentarer och motiveringar anger i
+regel ett SNOMED CT-begrepp med dess kod, skriven `[SCT 84340007]` där
+meningen behöver den. När de beskriver en källkod eller ett begrepp kan
+ordalydelsen sammanfalla med en term i SNOMED CT, och en del
+motiveringar citerar LOINC-namnet på en kod som bedömdes. ATC tillhör
+WHO Collaborating Centre for Drug Statistics Methodology. Villkoren för
+varje källa står i [LICENSE](LICENSE).
+
 vocabmod-se är ett fristående projekt. Jag har byggt det på deltid, med
 omfattande hjälp av AI-baserade kodagenter, och publicerar det som öppen
 källkod. Det är inget förslag till standard och jag utfäster mig inte

@@ -176,17 +176,17 @@ mapping "V2530.1" source="V2530" target="10298002" \
     confidence 0.03 scheme="vocabmod-se-confidence@1"
     comment "en" """
         Source V2530 = Swedish extension of WHO V25.3 (person injured while boarding/alighting from
-        motorcycle, in collision with railway train/vehicle), activity-context suffix SNOMED CT 10298002.
-        Source definition: person boarding/alighting a motorcycle, train-collision context, sport
-        activity. WHO V25.3 has three Athena targets: 438310 (motorcycle rider traffic victim), 440896
-        (Railway accident, SNOMED CT 213770003), 4053428 (Accident while boarding/alighting from motor
-        vehicle on road, SNOMED CT 242107006). Primary target chosen 438310 (motorcycle-rider victim) as
-        the most clinically specific single concept; it captures the motorcycle+rider axis. Source
-        bundles train + boarding/alighting + activity context, so any single target is
-        broader-than-source; multi-target was considered but the cleaner single-best mapping is recorded
-        here per the rubric's prefer-one-strongest guidance for non-combination sources. Low tier :
-        broader mapping with multi-axis specificity loss; activity-context suffix has no representation.
-        No web research; Athena-local mirror only.
+        motorcycle, in collision with railway train/vehicle), activity-context suffix SNOMED CT
+        10298002. Source definition: person boarding/alighting a motorcycle, train-collision
+        context, sport activity. WHO V25.3 has three Athena targets: 438310 (motorcycle rider
+        traffic victim), 440896 (SNOMED CT 213770003), 4053428 (Accident while boarding/alighting
+        from motor vehicle on road, SNOMED CT 242107006). Primary target chosen 438310
+        (motorcycle-rider victim) as the most clinically specific single concept; it captures the
+        motorcycle+rider axis. Source bundles train + boarding/alighting + activity context, so any
+        single target is broader-than-source; multi-target was considered but the cleaner
+        single-best mapping is recorded here per the rubric's prefer-one-strongest guidance for
+        non-combination sources. Low tier : broader mapping with multi-axis specificity loss;
+        activity-context suffix has no representation. No web research; Athena-local mirror only.
         """
 }
 mapping "V2531.1" source="V2531" target="127348004" relationship=equivalent {
@@ -235,16 +235,15 @@ mapping "V2540.1" source="V2540" target="10298002" \
         relationship=source_is_narrower_than_target {
     confidence 0.03 scheme="vocabmod-se-confidence@1"
     comment "en" """
-        Source V2540 = Swedish 5-char extension of ICD-10 V25.4 (motorcycle driver injured in traffic
-        collision with railway train), adding an SNOMED CT 10298002 242090001 48084008 qualifier. Parent
-        V25.4 has Athena crosswalks to SNOMED CT 438310 (Victim, motorcycle rider in vehicular AND/OR
-        traffic accident, 10298002), 432510 (Driver in vehicular AND/OR traffic accident, 48084008), and
-        4054296 (Motor vehicle on road in collision with vehicle running on rails, 242090001). The
-        activity qualifier (sport/work/vital) has no SNOMED CT representation; it is an administrative
-        dimension absent from OMOP. Targets are broader: each subsumes a clinical facet (rider role,
-        driver role, collision mechanism) of the source while dropping the non-clinical activity detail.
-        Moderate tier : parent crosswalk verified, but unspecified activity dimension and breadth
-        mismatch (each target captures one facet, not the full event).
+        Source V2540 = Swedish 5-char extension of ICD-10 V25.4 (motorcycle driver injured in
+        traffic collision with railway train), adding an SNOMED CT 10298002 242090001 48084008
+        qualifier. Parent V25.4 has Athena crosswalks to SNOMED CT 438310 (10298002), 432510
+        (48084008), and 4054296 (242090001). The activity qualifier (sport/work/vital) has no SNOMED
+        CT representation; it is an administrative dimension absent from OMOP. Targets are broader:
+        each subsumes a clinical facet (rider role, driver role, collision mechanism) of the source
+        while dropping the non-clinical activity detail. Moderate tier : parent crosswalk verified,
+        but unspecified activity dimension and breadth mismatch (each target captures one facet, not
+        the full event).
         """
 }
 mapping "V2540.2" source="V2540" target="48084008" \
@@ -334,10 +333,9 @@ mapping "V2550.1" source="V2550" target="10298002" \
     confidence 0.03 scheme="vocabmod-se-confidence@1"
     comment "en" """
         Source V2550 = Swedish extension of V25.5 (motorcycle passenger injured in traffic collision
-        with railway train), activity=sport. Parent V25.5 has Athena SNOMED 10298002 21107000 242090001
-        crosswalks to SNOMED CT 438310 (Victim, motorcycle rider in traffic accident, 10298002), 434228
-        (Passenger in vehicular AND/OR traffic accident, 21107000), and 4054296 (Motor vehicle on road
-        in collision with vehicle running on rails, 242090001). Activity qualifier has no SNOMED CT
+        with railway train), activity=sport. Parent V25.5 has Athena SNOMED 10298002 21107000
+        242090001 crosswalks to SNOMED CT 438310 (Victim, motorcycle rider in traffic accident,
+        10298002), 434228 (21107000), and 4054296 (242090001). Activity qualifier has no SNOMED CT
         representation. Targets broader: each subsumes a clinical facet while dropping the activity
         detail. Moderate tier : parent crosswalk verified, breadth mismatch.
         """
@@ -429,12 +427,12 @@ mapping "V2590.1" source="V2590" target="10298002" \
     confidence 0.03 scheme="vocabmod-se-confidence@1"
     comment "en" """
         Source V2590 = Swedish extension of V25.9 (unspecified motorcycle rider injured in traffic
-        collision with railway train), activity=sport. Parent V25.9 has Athena SNOMED 10298002 242090001
-        crosswalks to SNOMED CT 438310 (Victim, motorcycle rider in traffic accident, 10298002) and 4054296
-        (Motor vehicle on road in collision with vehicle running on rails, 242090001). Rider role
-        unspecified in source, so no driver/passenger target. Activity qualifier has no SNOMED CT
-        representation. Targets broader: each subsumes a clinical facet while dropping the activity
-        detail. Moderate tier : parent crosswalk verified, breadth mismatch.
+        collision with railway train), activity=sport. Parent V25.9 has Athena SNOMED 10298002
+        242090001 crosswalks to SNOMED CT 438310 (Victim, motorcycle rider in traffic accident,
+        10298002) and 4054296 (242090001). Rider role unspecified in source, so no driver/passenger
+        target. Activity qualifier has no SNOMED CT representation. Targets broader: each subsumes a
+        clinical facet while dropping the activity detail. Moderate tier : parent crosswalk
+        verified, breadth mismatch.
         """
 }
 mapping "V2590.2" source="V2590" target="242090001" \
